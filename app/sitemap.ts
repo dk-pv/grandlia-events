@@ -4,10 +4,11 @@ import { getArticles, getEvents, getRentalItems, getServices, getTestimonials } 
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [events, articles, services, testimonials, rentals] = await Promise.all([getEvents(), getArticles(), getServices(), getTestimonials(), getRentalItems()]);
-  // /privacy and /terms join once Grandlia approves them (they are noindex drafts); /testimonials once a verified review exists;
+  // /weddings: the Grandlia Weddings landing page (service copy and labelled illustrative imagery, no sample entries),
+  // indexed like /services. /privacy and /terms join once Grandlia approves them (they are noindex drafts); /testimonials once a verified review exists;
   // /rentals once a real (non-illustrative) rental piece exists.
   const pages = [
-    "", "/about", "/services", "/portfolio", "/journal", "/contact",
+    "", "/about", "/services", "/weddings", "/portfolio", "/journal", "/contact",
     ...(testimonials.some((t) => !t.demo) ? ["/testimonials"] : []),
     ...(rentals.some((r) => !r.sample) ? ["/rentals"] : []),
   ];

@@ -165,7 +165,7 @@ export default async function TestimonialsPage() {
             )}
             <ul className="mt-14 grid gap-6 md:mt-16 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
               {written.map((t) => (
-                <li key={t.id} data-reveal>
+                <li key={t.id} data-reveal suppressHydrationWarning>
                   <figure className="flex h-full flex-col bg-sand/55 p-8 md:p-10">
                     <span aria-hidden className="font-serif text-7xl leading-[0.6] text-bronze/45 select-none">
                       &ldquo;

@@ -78,7 +78,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
       */}
       <section data-contact-zone aria-labelledby="your-event-title" className="section bg-ivory text-ink">
         <div id="your-event" className="container-luxe grid scroll-mt-28 gap-20 lg:grid-cols-12 lg:gap-12">
-          <div data-enquiry className="animate-rise lg:col-span-7">
+          <div data-enquiry className="min-w-0 animate-rise lg:col-span-7">
             <p className="eyebrow text-bronze">Plan Your Event</p>
             <h2 id="your-event-title" className="display mt-6 text-title-md">
               Tell us about your occasion.

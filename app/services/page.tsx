@@ -4,7 +4,7 @@ import { ContactCta, Process } from "@/components/sections";
 import { IllustrativeTag, PageHero, Photo, Rosette, SectionIntro } from "@/components/ui";
 import { media } from "@/content/media";
 import { eventGroups } from "@/content/services";
-import { contactHref } from "@/content/site";
+import { contactHref, divisions } from "@/content/site";
 import type { EventGroup, Service } from "@/content/types";
 import { getServices } from "@/lib/cms";
 import { cn, isLandscape, isLowRes, mediaWidth, pageMeta } from "@/lib/utils";
@@ -128,7 +128,15 @@ function FamilyHeader({ index, group, count, light }: { index: number; group: (t
           {group.title}
         </h2>
       </div>
-      <p className={cn("lead lg:col-span-5 lg:col-start-8", light ? "text-ivory/75" : "text-stone")}>{group.intro}</p>
+      <div className="lg:col-span-5 lg:col-start-8">
+        <p className={cn("lead", light ? "text-ivory/75" : "text-stone")}>{group.intro}</p>
+        {/* Weddings also have a division of their own. */}
+        {group.id === "weddings" && (
+          <Link href={divisions.weddings.href} className="link-line link-cta mt-5 text-ink">
+            Visit {divisions.weddings.name} <ArrowRight className="size-4" />
+          </Link>
+        )}
+      </div>
     </header>
   );
 }
@@ -139,10 +147,10 @@ function FamilyHeader({ index, group, count, light }: { index: number; group: (t
  * rows = alternating photograph-and-text rows · cards = a row of cards with descriptions.
  */
 const familyLayout: Record<EventGroup, { layout: "feature" | "band" | "rows" | "cards"; tone: string }> = {
-  weddings: { layout: "feature", tone: "bg-ivory text-ink" },
+  corporate: { layout: "rows", tone: "bg-ivory text-ink" },
   entertainment: { layout: "band", tone: "bg-ink text-ivory" },
-  corporate: { layout: "rows", tone: "bg-sand text-ink" },
   celebrations: { layout: "cards", tone: "bg-ivory text-ink" },
+  weddings: { layout: "feature", tone: "bg-sand text-ink" },
 };
 
 export default async function ServicesPage() {

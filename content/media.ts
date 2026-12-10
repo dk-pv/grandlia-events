@@ -68,6 +68,39 @@ import weddingFloralArchImg from "@/public/media/illustrative/weddings/weddingFl
 import weddingGardenNightImg from "@/public/media/illustrative/weddings/weddingGardenNight.jpg";
 import weddingHallLightsImg from "@/public/media/illustrative/weddings/weddingHallLights.jpg";
 
+/*
+ * Illustrative imagery, second set (December 2026 luxury redesign): photographs from Pexels (Pexels License: free for
+ * commercial use, no attribution required; no identifiable people in a bad light or implying endorsement, so the
+ * frames chosen show venues, tables and audiences from behind) and films from Mixkit (Mixkit Stock Video Free License).
+ * Same rule as above: always tagged illustrative, never presented as Grandlia's work. Credits in credits.json.
+ */
+import ballroomChandeliersImg from "@/public/media/illustrative/venues/ballroomChandeliers.jpg";
+import brassCandelabraImg from "@/public/media/illustrative/details/brassCandelabra.jpg";
+import chandelierCandlesImg from "@/public/media/illustrative/venues/chandelierCandles.jpg";
+import chandelierCrystalsImg from "@/public/media/illustrative/details/chandelierCrystals.jpg";
+import conferenceAudienceImg from "@/public/media/illustrative/corporate/conferenceAudience.jpg";
+import floralStageOutdoorImg from "@/public/media/illustrative/weddings/floralStageOutdoor.jpg";
+import galaCandlelitTablesImg from "@/public/media/illustrative/corporate/galaCandlelitTables.jpg";
+import gardenFloralArchImg from "@/public/media/illustrative/destination/gardenFloralArch.jpg";
+import goldCandleholdersImg from "@/public/media/illustrative/details/goldCandleholders.jpg";
+import keynoteStageImg from "@/public/media/illustrative/corporate/keynoteStage.jpg";
+import palaceArchesImg from "@/public/media/illustrative/venues/palaceArches.jpg";
+import palaceColonnadeImg from "@/public/media/illustrative/venues/palaceColonnade.jpg";
+import palaceEntranceImg from "@/public/media/illustrative/weddings/palaceEntrance.jpg";
+import receptionChandeliersImg from "@/public/media/illustrative/venues/receptionChandeliers.jpg";
+import receptionFloralCeilingImg from "@/public/media/illustrative/weddings/receptionFloralCeiling.jpg";
+import receptionGoldDecorImg from "@/public/media/illustrative/weddings/receptionGoldDecor.jpg";
+import receptionWhiteGoldImg from "@/public/media/illustrative/weddings/receptionWhiteGold.jpg";
+import stageBeamsImg from "@/public/media/illustrative/production/stageBeams.jpg";
+import tableCandlelightImg from "@/public/media/illustrative/details/tableCandlelight.jpg";
+import tableGoldLampsImg from "@/public/media/illustrative/details/tableGoldLamps.jpg";
+import tableOrchidsImg from "@/public/media/illustrative/details/tableOrchids.jpg";
+import venueTransformationImg from "@/public/media/illustrative/production/venueTransformation.jpg";
+import weddingHallFloralsImg from "@/public/media/illustrative/weddings/weddingHallFlorals.jpg";
+import heroReelPosterImg from "@/public/media/illustrative/video/hero-reel-poster.jpg";
+import bridalBouquetPosterImg from "@/public/media/illustrative/video/bridal-bouquet-poster.jpg";
+import sparklersPosterImg from "@/public/media/illustrative/video/sparklers-poster.jpg";
+
 const own = (src: Media["src"], file: string, alt: string): Media => ({ src, file, alt, origin: "grandlia" });
 const stock = (src: Media["src"], file: string, alt: string, creator: string, source: string, license: string, url: string): Media => ({
   src,
@@ -76,6 +109,10 @@ const stock = (src: Media["src"], file: string, alt: string, creator: string, so
   origin: "illustrative",
   credit: { creator, source, license, url },
 });
+const px = (src: Media["src"], path: string, alt: string, creator: string, id: number) =>
+  stock(src, `media/illustrative/${path}.jpg`, alt, creator, "pexels", "Pexels License", `https://www.pexels.com/photo/${id}/`);
+const film = (src: Media["src"], name: string, alt: string, url: string) =>
+  stock(src, `media/illustrative/video/${name}.jpg`, alt, "Mixkit", "mixkit", "Mixkit Stock Video Free License", url);
 
 export const media = {
   unveilingVenue: own(unveilingVenue, "media/grandlia/unveiling-venue.jpg", "The Grandlia sign on a timber easel before a white heritage palace, with a red carpet and champagne satin at its feet"),
@@ -136,7 +173,47 @@ export const media = {
   weddingGardenNight: stock(weddingGardenNightImg, "media/illustrative/weddings/weddingGardenNight.jpg", "Garden trees strung with warm lights for an evening celebration", "Alina Kakshapati", "wordpress", "CC0 1.0", "https://wordpress.org/photos/photo/25668cbcad/"),
   weddingHallLights: stock(weddingHallLightsImg, "media/illustrative/weddings/weddingHallLights.jpg", "A timber-beamed reception hall with long tables beneath warm string lights", "Unknown", "rawpixel", "CC0 1.0", "https://www.rawpixel.com/image/3283656/free-photo-image-wedding-ballroom-room"),
 
+  ballroomChandeliers: px(ballroomChandeliersImg, "venues/ballroomChandeliers", "A cream banquet hall set for a wedding, round tables in white linen beneath crystal chandeliers", "Mehmed Lukavackic", 36028895),
+  receptionFloralCeiling: px(receptionFloralCeilingImg, "weddings/receptionFloralCeiling", "A long reception table banked with flowers and candles beneath a ceiling of hanging blooms and crystal chandeliers", "Jay Noble", 20499528),
+  weddingHallFlorals: px(weddingHallFloralsImg, "weddings/weddingHallFlorals", "A reception hall dressed in pink and white florals, a glossy dance floor before a lounge of low sofas", "Dhemer Gonçalves", 20413733),
+  receptionWhiteGold: px(receptionWhiteGoldImg, "weddings/receptionWhiteGold", "A reception lounge with white flowers, a gold-lit bar and a canopy of suspended lights", "Flávio Nascimento", 40881229),
+  receptionGoldDecor: px(receptionGoldDecorImg, "weddings/receptionGoldDecor", "A dark reception table set with gold vessels, white flowers and black chargers under stage light", "Flávio Nascimento", 41041809),
+  tableGoldLamps: px(tableGoldLampsImg, "details/tableGoldLamps", "A black-and-gold dinner table with brass lamps, white orchids and gold-rimmed plates", "Flávio Nascimento", 40041419),
+  tableOrchids: px(tableOrchidsImg, "details/tableOrchids", "White orchids and gold candle holders over crystal glassware on an evening table", "Flávio Nascimento", 41041825),
+  tableCandlelight: px(tableCandlelightImg, "details/tableCandlelight", "A long candlelit table runner of roses and eucalyptus between place settings", "Jonathan Borba", 19986455),
+  goldCandleholders: px(goldCandleholdersImg, "details/goldCandleholders", "Gold candle holders and a small posy of roses on a linen-covered table", "Ramon Karolan", 38110778),
+  brassCandelabra: px(brassCandelabraImg, "details/brassCandelabra", "A gold candelabra hung with crystals rising above a round banquet table", "Craig Adderley", 2306279),
+  chandelierCandles: px(chandelierCandlesImg, "venues/chandelierCandles", "A gilded chandelier of candle bulbs glowing in a dark room", "Unknown", 6844477),
+  chandelierCrystals: px(chandelierCrystalsImg, "details/chandelierCrystals", "Strands of crystal beads falling from a gold chandelier", "Hanna Auramenka", 8669227),
+  palaceColonnade: px(palaceColonnadeImg, "venues/palaceColonnade", "A long palace gallery of carved columns beneath a white vaulted ceiling", "Charlotte May", 5825366),
+  palaceArches: px(palaceArchesImg, "venues/palaceArches", "A golden palace hall of arches and pillars with an inlaid marble floor", "Unknown", 18327428),
+  palaceEntrance: px(palaceEntranceImg, "weddings/palaceEntrance", "A palace archway dressed in white drapes and garlands, a red carpet leading guests inside", "Syed Qaarif Andrabi", 16137163),
+  gardenFloralArch: px(gardenFloralArchImg, "destination/gardenFloralArch", "A garden aisle framed by a canopy of magenta flowers and lilac drapes, leading to a floral arch", "The Visionary Vows", 32994470),
+  floralStageOutdoor: px(floralStageOutdoorImg, "weddings/floralStageOutdoor", "A white open-air wedding stage framed by two floral rings, set before palms", "Uday Ahir", 38951530),
+  galaCandlelitTables: px(galaCandlelitTablesImg, "corporate/galaCandlelitTables", "Long candlelit dinner tables in a glass pavilion washed in blue and violet stage light", "Unknown", 38446275),
+  stageBeams: px(stageBeamsImg, "production/stageBeams", "An empty arena stage under a rig of truss and white light beams", "Unknown", 2177813),
+  conferenceAudience: px(conferenceAudienceImg, "corporate/conferenceAudience", "An audience seen from behind, facing a lit conference stage and wide screens", "Caleb Oquendo", 39570524),
+  keynoteStage: px(keynoteStageImg, "corporate/keynoteStage", "A speaker seen from behind on stage, facing an audience holding up phone lights", "Unknown", 31129059),
+  venueTransformation: px(venueTransformationImg, "production/venueTransformation", "A banquet hall prepared for a party, a crystal canopy overhead and violet light beams across the stage", "Vidal Balielo Jr.", 14646749),
+  receptionChandeliers: px(receptionChandeliersImg, "venues/receptionChandeliers", "A reception room of crystal chandeliers, a living green wall and tables set with flowers", "Vidal Balielo Jr.", 12688995),
+  /** Poster frames of the illustrative Mixkit films below (same source and licence as each film). */
+  heroReelPoster: film(heroReelPosterImg, "hero-reel-poster", "A ceiling of suspended white flowers and glass globes over a wedding reception", "https://mixkit.co/free-stock-video/decorations-on-the-ceiling-of-a-wedding-party-5213/"),
+  bridalBouquetPoster: film(bridalBouquetPosterImg, "bridal-bouquet-poster", "A bride's hands holding a bouquet of white hydrangeas, an engagement ring catching the light", "https://mixkit.co/free-stock-video/hands-of-a-bride-with-the-ring-and-her-bouquet-5223/"),
+  sparklersPoster: film(sparklersPosterImg, "sparklers-poster", "Golden sparklers throwing sparks against the dark", "https://mixkit.co/free-stock-video/yellow-sparklers-682/"),
 } satisfies Record<string, Media>;
+
+/**
+ * Ambient films (illustrative, Mixkit): muted loops that play only on screen (components/loop-video.tsx). The hero reel is
+ * a warm-graded edit of four clips, credited in credits.json; phones get the 720p cut.
+ */
+export const films = {
+  heroReel: [
+    { src: "/media/illustrative/video/hero-reel-720.mp4", media: "(max-width: 767px)" },
+    { src: "/media/illustrative/video/hero-reel-1080.mp4" },
+  ],
+  bridalBouquet: [{ src: "/media/illustrative/video/bridal-bouquet.mp4" }],
+  sparklers: [{ src: "/media/illustrative/video/sparklers.mp4" }],
+};
 
 // Focal point where a centred crop would lose the subject: the floral arch sits high in the frame.
 media.weddingFloralArch.position = "50% 28%";

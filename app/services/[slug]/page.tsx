@@ -10,6 +10,13 @@ import { contactHref, site } from "@/content/site";
 import { getEvents, getService, getServices } from "@/lib/cms";
 import { cn, isLowRes, jsonLd, pageMeta } from "@/lib/utils";
 
+/*
+ * Every entry is prerendered (generateStaticParams) and the whole page belongs to its slug, so a navigation here waits
+ * for the ready page rather than painting a shared shell first. Declaring that clears the dev-only "URL data outside
+ * of Suspense" check, and keeps the portfolio card-to-hero morph, which needs the page in the same commit.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getServices()).map((s) => ({ slug: s.slug }));
 }
@@ -42,7 +49,7 @@ function DiscussButton({ s, className }: { s: Service; className?: string }) {
 /** Full-bleed photograph, title anchored bottom-left. Needs a wide, high-resolution cover. */
 function CinematicHero({ s, count }: Props) {
   return (
-    <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink">
+    <section data-hero className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink">
       <div className="absolute inset-0 -z-10">
         <Photo media={s.cover} fill preload sizes="100vw" className="animate-settle object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-ink/30" />
@@ -64,7 +71,7 @@ function CinematicHero({ s, count }: Props) {
 /** Text on the left, a full-height photograph bleeding off the right edge. Suits portrait covers. */
 function SplitHero({ s, count }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink lg:min-h-svh">
+    <section data-hero className="relative isolate overflow-hidden bg-ink lg:min-h-svh">
       <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
         <Photo media={s.cover} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="animate-settle object-cover" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent lg:bg-linear-to-r lg:from-ink/50 lg:via-transparent" />
@@ -88,7 +95,7 @@ function SplitHero({ s, count }: Props) {
 /** Centred composition: the photograph in the brand's arch, the title rising over its base. */
 function ArchHero({ s, count }: Props) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink pt-32 pb-20 text-center md:pt-40 md:pb-28">
+    <section data-hero className="relative isolate overflow-hidden bg-ink pt-32 pb-20 text-center md:pt-40 md:pb-28">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_50%_38%,rgb(198_166_107/0.16),transparent_70%)]" />
       <div className="container-luxe">
         <Breadcrumbs items={crumbs(s)} className="animate-fade [&_ol]:justify-center" />
@@ -117,7 +124,7 @@ function ArchHero({ s, count }: Props) {
 /** Type-led: an oversized title, then a full-width panoramic band. Needs a wide cover. */
 function EditorialHero({ s, count }: Props) {
   return (
-    <section className="bg-ink pt-36 md:pt-44">
+    <section data-hero className="bg-ink pt-36 md:pt-44">
       <div className="container-luxe">
         <Breadcrumbs items={crumbs(s)} className="animate-fade" />
         <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">
@@ -155,7 +162,7 @@ function PairMoments({ s }: { s: Service }) {
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-12">
         <div className="grid grid-cols-2 items-start gap-4 md:gap-6 lg:col-span-7">
           {s.gallery.slice(0, 2).map((m, i) => (
-            <figure key={m.file ?? i} data-unveil className={cn("relative aspect-[3/4] overflow-hidden", i === 1 && "mt-16 md:mt-28")}>
+            <figure key={m.file ?? i} data-unveil suppressHydrationWarning className={cn("relative aspect-[3/4] overflow-hidden", i === 1 && "mt-16 md:mt-28")}>
               <Photo media={m} fill sizes="(min-width: 1024px) 28vw, 50vw" className="object-cover" />
               <IllustrativeTag media={m} />
             </figure>
@@ -165,7 +172,7 @@ function PairMoments({ s }: { s: Service }) {
           <MomentsTitle />
           <ol className="mt-12 space-y-10">
             {s.moments.map((mo, i) => (
-              <li key={mo.title} data-reveal className="grid grid-cols-[3rem_1fr] border-t border-gold/20 pt-6">
+              <li key={mo.title} data-reveal suppressHydrationWarning className="grid grid-cols-[3rem_1fr] border-t border-gold/20 pt-6">
                 <span className="font-serif text-3xl text-gold italic">{roman[i]}</span>
                 <div>
                   <h3 className="display text-3xl">{mo.title}</h3>
@@ -190,7 +197,7 @@ function TriptychMoments({ s }: { s: Service }) {
           {s.moments.map((mo, i) => {
             const m = s.gallery[i] ?? s.cover;
             return (
-              <li key={mo.title} data-reveal className={cn(i === 1 && "md:mt-20")}>
+              <li key={mo.title} data-reveal suppressHydrationWarning className={cn(i === 1 && "md:mt-20")}>
                 <figure className="relative aspect-[3/4] overflow-hidden">
                   <Photo media={m} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
                   <IllustrativeTag media={m} />
@@ -222,7 +229,7 @@ function RowMoments({ s }: { s: Service }) {
               <div key={mo.title} className="grid items-center gap-10 md:grid-cols-12">
                 {m && (
                   <figure
-                    data-unveil
+                    data-unveil suppressHydrationWarning
                     className={cn(
                       "arch relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden md:col-span-5 md:row-start-1 lg:col-span-4",
                       isLowRes(m) ? "md:max-w-[480px]" : "md:max-w-none",
@@ -233,7 +240,7 @@ function RowMoments({ s }: { s: Service }) {
                     <IllustrativeTag media={m} />
                   </figure>
                 )}
-                <div data-reveal className={cn("md:col-span-6 md:row-start-1", i === 0 ? "md:col-start-7" : "md:col-start-1 lg:col-start-2")}>
+                <div data-reveal suppressHydrationWarning className={cn("md:col-span-6 md:row-start-1", i === 0 ? "md:col-start-7" : "md:col-start-1 lg:col-start-2")}>
                   <span className="font-serif text-3xl text-bronze italic">{roman[i]}</span>
                   <h3 className="display mt-3 text-title-md">{mo.title}</h3>
                   <p className="mt-5 max-w-md text-lg leading-relaxed text-stone">{mo.text}</p>
@@ -242,7 +249,7 @@ function RowMoments({ s }: { s: Service }) {
             );
           })}
           {last && (
-            <div data-reveal className="mx-auto max-w-2xl border-t border-ink/15 pt-14 text-center">
+            <div data-reveal suppressHydrationWarning className="mx-auto max-w-2xl border-t border-ink/15 pt-14 text-center">
               <Rosette className="mx-auto size-9 text-bronze" />
               <p className="mt-6 font-serif text-3xl text-bronze italic">III</p>
               <h3 className="display mt-3 text-title-md">{last.title}</h3>
@@ -263,7 +270,7 @@ function EditorialMoments({ s }: { s: Service }) {
       <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-20">
         <div className="lg:col-span-5">
           {m && (
-            <figure data-unveil className="relative aspect-[4/5] overflow-hidden lg:sticky lg:top-32">
+            <figure data-unveil suppressHydrationWarning className="relative aspect-[4/5] overflow-hidden lg:sticky lg:top-32">
               <Photo media={m} fill sizes="(min-width: 1024px) 38vw, 100vw" className="object-cover" />
               <IllustrativeTag media={m} />
             </figure>
@@ -273,7 +280,7 @@ function EditorialMoments({ s }: { s: Service }) {
           <MomentsTitle />
           <ol className="mt-12">
             {s.moments.map((mo, i) => (
-              <li key={mo.title} data-reveal className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ivory/10 py-10 md:grid-cols-[6.5rem_1fr]">
+              <li key={mo.title} data-reveal suppressHydrationWarning className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-ivory/10 py-10 md:grid-cols-[6.5rem_1fr]">
                 <span className="display text-6xl text-gold/80 md:text-7xl">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display text-3xl md:text-4xl">{mo.title}</h3>
@@ -283,7 +290,7 @@ function EditorialMoments({ s }: { s: Service }) {
             ))}
           </ol>
           {second && (
-            <figure data-unveil className="relative mt-4 aspect-[16/10] overflow-hidden">
+            <figure data-unveil suppressHydrationWarning className="relative mt-4 aspect-[16/10] overflow-hidden">
               <Photo media={second} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
               <IllustrativeTag media={second} />
             </figure>
@@ -344,8 +351,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="section bg-ivory text-ink">
         <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-7">
-            <Rosette data-reveal className="size-9 text-bronze" />
-            <p data-reveal className="display mt-8 text-title-md leading-tight">
+            <Rosette data-reveal suppressHydrationWarning className="size-9 text-bronze" />
+            <p data-reveal suppressHydrationWarning className="display mt-8 text-title-md leading-tight">
               {service.description}
             </p>
           </div>
@@ -353,7 +360,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <h2 className="eyebrow text-bronze">What we take care of</h2>
             <ul className="mt-6 border-t border-ink/10">
               {service.highlights.map((h) => (
-                <li key={h} data-reveal className="flex items-start gap-3 border-b border-ink/10 py-4">
+                <li key={h} data-reveal suppressHydrationWarning className="flex items-start gap-3 border-b border-ink/10 py-4">
                   <Rosette className="mt-1 size-4 shrink-0 text-bronze" />
                   <span>{h}</span>
                 </li>
@@ -403,7 +410,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 <li key={s.slug}>
                   <Link href={`/services/${s.slug}`} className="tap group inline-flex items-baseline gap-3">
                     <span className="display text-title-xs transition-colors group-hover:text-bronze">{s.title}</span>
-                    <ArrowUpRight className="size-4 text-bronze transition-transform duration-500 group-hover:rotate-45" />
+                    <ArrowUpRight className="size-4 text-bronze transition-transform duration-700 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </Link>
                 </li>
               ))}

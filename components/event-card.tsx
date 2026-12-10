@@ -78,7 +78,7 @@ export function EventCard({
               {event.title}
             </h3>
           </div>
-          <ArrowUpRight className={cn("mt-1 size-6 shrink-0 transition-transform duration-500 group-hover:rotate-45", light ? "text-bronze" : "text-gold")} />
+          <ArrowUpRight className={cn("mt-1 size-6 shrink-0 transition-transform duration-700 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5", light ? "text-bronze" : "text-gold")} />
         </div>
         {!compact && <p className={cn("mt-3 max-w-xl leading-relaxed", light ? "text-stone" : "text-mist")}>{event.summary}</p>}
         {(event.video || event.sample) && (

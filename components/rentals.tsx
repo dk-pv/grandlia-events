@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappHref } from "@/content/site";
 import logo from "@/public/brand/grandlia-logo.png";
+import { FamilyNav } from "./family-nav";
 import { ArrowRight, Instagram } from "./icons";
 
 /** Opening line of WhatsApp messages started from the Rentals pages. */
@@ -19,7 +20,8 @@ export function RentalsFooter() {
   const link = "inline-flex min-h-11 items-center text-[0.9375rem] text-ivory/75 transition-colors hover:text-gold lg:min-h-9";
   return (
     <footer data-contact-zone className="relative overflow-hidden border-t border-gold/15 bg-ink">
-      <div className="container-luxe pt-20 pb-10 lg:pt-28">
+      <div className="container-luxe pt-14 pb-10 lg:pt-16">
+        <FamilyNav className="mb-14 lg:mb-20" />
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             {/* The supplied master logo, which names both businesses. */}

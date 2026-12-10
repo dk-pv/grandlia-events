@@ -18,16 +18,16 @@ export function RentalsCatalogue({ categories, items }: { categories: RentalCate
 
   return (
     <>
-      <section id="categories" aria-labelledby="categories-title" className="section scroll-mt-16 bg-ink">
+      <section id="categories" aria-labelledby="categories-title" className="section scroll-mt-16 bg-paper text-ink">
         <div className="container-luxe">
           <div className="grid items-end gap-10 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="eyebrow">The collections</p>
+              <p className="eyebrow text-bronze">The collections</p>
               <h2 id="categories-title" className="display mt-6 text-title-lg">
-                Eight collections, <em className="text-gold">one eye for detail.</em>
+                Eight collections, <em className="text-bronze">one eye for detail.</em>
               </h2>
             </div>
-            <p className="lead text-ivory/70 lg:col-span-5">
+            <p className="lead text-stone lg:col-span-5">
               Stages, furniture, décor and light: the families of pieces that turn a venue into a setting. Choose a collection to see
               an example, or tell us what you have in mind.
             </p>
@@ -36,7 +36,7 @@ export function RentalsCatalogue({ categories, items }: { categories: RentalCate
           <ul className="mt-16 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
             {categories.map((c, i) => (
               <li key={c.slug} className="group relative">
-                <div className="relative aspect-[4/3] overflow-hidden bg-charcoal sm:aspect-[4/5]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-sand sm:aspect-[4/5]">
                   <Photo
                     media={c.image}
                     alt=""
@@ -49,12 +49,12 @@ export function RentalsCatalogue({ categories, items }: { categories: RentalCate
                   <span className="absolute bottom-4 left-5 font-serif text-lg text-gold-light italic">No. {String(i + 1).padStart(2, "0")}</span>
                 </div>
                 <h3 className="display mt-6 text-title-xs">{c.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-mist">{c.description}</p>
+                <p className="mt-3 text-sm leading-relaxed text-stone">{c.description}</p>
                 {/* static + ::after inset-0: the whole card (the relative <li>) is the link's hit area. */}
                 <a
                   href="#collection"
                   onClick={() => setFilter(items.some((it) => it.category === c.slug) ? c.slug : "all")}
-                  className="link-line link-cta static mt-5 text-gold group-hover:text-gold-light after:inset-0"
+                  className="link-line link-cta static mt-5 text-ink group-hover:text-bronze after:inset-0"
                 >
                   Explore <span className="sr-only">{c.title}</span> <ArrowRight className="size-4" />
                 </a>

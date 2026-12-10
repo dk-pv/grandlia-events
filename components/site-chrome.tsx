@@ -2,9 +2,12 @@
 
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { divisionOf } from "@/content/site";
 
-/** Grandlia Rentals (/rentals) has its own header, footer and WhatsApp greeting; every other route uses the Grandlia Events chrome. */
-export function Chrome({ events, rentals }: { events: ReactNode; rentals: ReactNode }) {
-  const path = usePathname();
-  return path === "/rentals" || path.startsWith("/rentals/") ? rentals : events;
+/** Picks the piece of site chrome for the current division; Weddings falls back to the Grandlia Events piece when it has none of its own. */
+export function Chrome({ events, weddings, rentals }: { events: ReactNode; weddings?: ReactNode; rentals: ReactNode }) {
+  const division = divisionOf(usePathname());
+  if (division === "rentals") return rentals;
+  if (division === "weddings" && weddings !== undefined) return weddings;
+  return events;
 }

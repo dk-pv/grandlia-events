@@ -79,7 +79,7 @@ export function EnquiryForm({ services, defaultService }: { services: { slug: st
         hidden={!!review}
         className="space-y-10"
       >
-        <div className="grid gap-10 md:grid-cols-2 md:gap-x-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-8">
           <Field id={id} name="name" label="Full name" error={errors.name}>
             <input {...field("name")} type="text" autoComplete="name" maxLength={80} required className={control} />
           </Field>
@@ -195,7 +195,7 @@ export function EnquiryForm({ services, defaultService }: { services: { slug: st
 
 export function Section({ n, title, intro, hidden, children }: { n: string; title: string; intro: string; hidden: boolean; children: ReactNode }) {
   return (
-    <fieldset hidden={hidden} className="grid animate-fade gap-x-10 gap-y-10 md:grid-cols-2">
+    <fieldset hidden={hidden} className="grid min-w-0 animate-fade grid-cols-1 gap-x-10 gap-y-10 md:grid-cols-2">
       <legend className="mb-10 w-full border-b border-ink/10 pb-5">
         <span className="flex items-baseline gap-4">
           <span className="font-sans text-xs tracking-[0.24em] text-bronze">{n}</span>

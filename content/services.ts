@@ -1,8 +1,140 @@
 import { media as m } from "./media";
 import type { EventGroup, Service } from "./types";
 
-/* Proposed service categories and copy — for client review and easy editing. Imagery is illustrative. Ordered by family (see eventGroups). */
+/*
+ * Proposed service categories and copy — for client review and easy editing. Imagery is illustrative. Ordered by family
+ * (see eventGroups): the broader event business first, weddings (also the heart of Grandlia Weddings, /weddings) last.
+ */
 export const services: Service[] = [
+  {
+    slug: "corporate-events",
+    title: "Corporate Events",
+    tagline: "Your brand, in its best light.",
+    description:
+      "Conferences, dealer meets, award evenings and annual celebrations delivered with the polish your brand deserves. We pair production discipline with genuine hospitality, so every guest leaves with the right impression.",
+    highlights: ["Conferences, summits and dealer meets", "Award nights and gala dinners", "Staging, sound and light production", "Delegate hospitality and run-of-show"],
+    moments: [
+      { title: "The stage", text: "Sets, screens and lighting designed around your brand and the message of the day." },
+      { title: "The programme", text: "A tightly produced run-of-show, rehearsed so speakers and awards land on cue." },
+      { title: "The evening", text: "Gala dinners and celebrations that thank teams and partners with real generosity." },
+    ],
+    idealFor: "Companies hosting clients, teams and partners.",
+    group: "corporate",
+    layout: "editorial",
+    cover: m.corporateBallroom,
+    gallery: [m.corporateDinner, m.corporateAuditorium],
+  },
+  {
+    slug: "product-launches",
+    title: "Product Launches & Unveilings",
+    tagline: "Moments made to be shared.",
+    description:
+      "A launch has one chance to land. We choreograph reveals, from brand unveilings and car reveals to luxury handovers, with staging, timing and atmosphere designed to be felt in the room and seen far beyond it.",
+    highlights: ["Product and car reveal choreography", "Brand activations and experiential sets", "Media and content moments", "Special effects coordination"],
+    moments: [
+      { title: "The anticipation", text: "Arrival, music and light that build quietly toward a single moment." },
+      { title: "The reveal", text: "One gesture, rehearsed until it feels effortless: a drape, a beam of light, a curtain of smoke." },
+      { title: "The frame", text: "Positions, backdrops and timing planned for the photographs and films that travel afterwards." },
+    ],
+    idealFor: "Brands, showrooms and founders with news to share.",
+    group: "corporate",
+    // Illustrative only: Grandlia's own unveiling photographs belong to the About page alone.
+    layout: "arch",
+    cover: m.launchHaze,
+    gallery: [m.launchSpotlight, m.specialFountains],
+  },
+  {
+    slug: "entertainment-events",
+    title: "Entertainment Events",
+    tagline: "Live, loud and beautifully produced.",
+    description:
+      "Concerts, Malayalam music shows, music festivals and artist and celebrity performances, produced with the same care as a ceremony. Stage, sound, light and crowd flow are engineered for energy and managed for safety.",
+    highlights: ["Artist and performer coordination", "Stage, sound and lighting design", "Audience flow and safety planning", "Hospitality for artists and guests"],
+    moments: [
+      { title: "The stage", text: "Truss, screens and light designed as a set, not an afterthought." },
+      { title: "The sound", text: "Audio planned for the venue, the audience and the neighbours." },
+      { title: "The crowd", text: "Entry, viewing and exit designed so energy stays high and everyone stays safe." },
+    ],
+    idealFor: "Concerts, Malayalam music shows, music festivals and artist appearances.",
+    group: "entertainment",
+    layout: "split",
+    cover: m.entertainmentStageLights,
+    // The arena frame is the cover of the live-music portfolio sample shown in this page's related stories.
+    gallery: [m.launchSpotlight, m.entertainmentCrowd, m.djStage],
+  },
+  {
+    slug: "dj-nights",
+    title: "DJ Nights",
+    tagline: "When the night takes over.",
+    description:
+      "After-parties and DJ nights that feel like the best club in the city, built for one night only. Booth, lighting, sound and the guest list are curated so the dance floor fills and stays full.",
+    highlights: ["DJ curation and music direction", "Booth, dance floor and lighting design", "Effects, haze and moments of surprise", "Late-night food and hospitality"],
+    moments: [
+      { title: "The booth", text: "A DJ setup designed as the centrepiece of the room, not tucked into a corner." },
+      { title: "The light", text: "Beams, washes and effects that answer the music and change with the night." },
+      { title: "The peak", text: "A planned high point, from confetti to cold sparks, timed to the right track." },
+    ],
+    idealFor: "After-parties, music parties, sangeet nights and private celebrations.",
+    group: "entertainment",
+    layout: "editorial",
+    cover: m.djBooth,
+    gallery: [m.djLights, m.djStage],
+  },
+  {
+    slug: "birthday-celebrations",
+    title: "Birthday Celebrations",
+    tagline: "Milestones worth remembering.",
+    description:
+      "From a first birthday to a landmark fiftieth, we design birthdays with imagination and polish: immersive worlds, characters and entertainment for the young, and refined evenings for the young at heart.",
+    highlights: ["Themed concepts and immersive décor", "Characters, entertainment and activities", "Cake, dessert and table styling", "A guest experience for every age"],
+    moments: [
+      { title: "The world", text: "A complete theme that carries from the entrance to the cake table, imagined in palette, texture and story." },
+      { title: "The wonder", text: "Characters, surprises and activities that keep young guests delighted and parents relaxed." },
+      { title: "The keepsake", text: "Photo moments and details designed to become the images a family treasures for decades." },
+    ],
+    idealFor: "First birthdays, milestone birthdays and surprises.",
+    group: "celebrations",
+    layout: "split",
+    cover: m.birthdayCake,
+    gallery: [m.birthdayGold, m.menuFeature, m.birthdayBalloons],
+  },
+  {
+    slug: "private-celebrations",
+    title: "Private Celebrations",
+    tagline: "Intimate by design.",
+    description:
+      "Anniversaries, private parties, homecomings, reunions and private dinners: gatherings where the guest list is short and the expectations are high. We create rooms that feel personal, with service that is discreet, warm and precise.",
+    highlights: ["Private dining and soirées", "Anniversaries and family milestones", "Home and estate celebrations", "Discreet, confidential planning"],
+    moments: [
+      { title: "The table", text: "Linen, candlelight, flowers and place settings composed as carefully as a room in a fine hotel." },
+      { title: "The service", text: "Hospitality that is present when needed and invisible when not." },
+      { title: "The privacy", text: "Confidential planning, careful guest management and suppliers chosen for their discretion." },
+    ],
+    idealFor: "Hosts who value privacy as much as beauty.",
+    group: "celebrations",
+    layout: "arch",
+    // A candlelit dinner reads as a private celebration; the 1024px frame suits the arch layout (shown at or below native size).
+    cover: m.privateCandles,
+    gallery: [m.privateCandelabra, m.privateCandlelight],
+  },
+  {
+    slug: "special-experiences",
+    title: "Special Experiences",
+    tagline: "For everything never done before.",
+    description:
+      "Some ideas do not fit a category: a surprise proposal, a milestone handover, a bespoke reveal for someone who has everything. Bring us the idea and we will find the way to make it real.",
+    highlights: ["Surprise proposals and reveals", "Milestone and achievement celebrations", "Bespoke concepts and installations", "Décor and pieces from Grandlia Rentals"],
+    moments: [
+      { title: "The idea", text: "We start with what would make the moment unforgettable for one particular person." },
+      { title: "The secret", text: "Surprises planned with discretion, so the only person who does not know is the one who should not." },
+      { title: "The spectacle", text: "Light tunnels, lanterns, sparklers and fireworks, used with restraint and timed to perfection." },
+    ],
+    idealFor: "Ideas that deserve a team equal to them.",
+    group: "celebrations",
+    layout: "cinematic",
+    cover: m.specialFireworks,
+    gallery: [m.specialLightTunnel, m.specialFountains],
+  },
   {
     slug: "luxury-weddings",
     title: "Luxury Weddings",
@@ -93,160 +225,32 @@ export const services: Service[] = [
     cover: m.preweddingMehendi,
     gallery: [m.preweddingHenna, m.destinationVines],
   },
-  {
-    slug: "entertainment-events",
-    title: "Entertainment Events",
-    tagline: "Live, loud and beautifully produced.",
-    description:
-      "Concerts, Malayalam music shows, music festivals and artist and celebrity performances, produced with the same care as a ceremony. Stage, sound, light and crowd flow are engineered for energy and managed for safety.",
-    highlights: ["Artist and performer coordination", "Stage, sound and lighting design", "Audience flow and safety planning", "Hospitality for artists and guests"],
-    moments: [
-      { title: "The stage", text: "Truss, screens and light designed as a set, not an afterthought." },
-      { title: "The sound", text: "Audio planned for the venue, the audience and the neighbours." },
-      { title: "The crowd", text: "Entry, viewing and exit designed so energy stays high and everyone stays safe." },
-    ],
-    idealFor: "Concerts, Malayalam music shows, music festivals and artist appearances.",
-    group: "entertainment",
-    layout: "split",
-    cover: m.entertainmentStageLights,
-    // The arena frame is the cover of the live-music portfolio sample shown in this page's related stories.
-    gallery: [m.launchSpotlight, m.entertainmentCrowd, m.djStage],
-  },
-  {
-    slug: "dj-nights",
-    title: "DJ Nights",
-    tagline: "When the night takes over.",
-    description:
-      "After-parties and DJ nights that feel like the best club in the city, built for one night only. Booth, lighting, sound and the guest list are curated so the dance floor fills and stays full.",
-    highlights: ["DJ curation and music direction", "Booth, dance floor and lighting design", "Effects, haze and moments of surprise", "Late-night food and hospitality"],
-    moments: [
-      { title: "The booth", text: "A DJ setup designed as the centrepiece of the room, not tucked into a corner." },
-      { title: "The light", text: "Beams, washes and effects that answer the music and change with the night." },
-      { title: "The peak", text: "A planned high point, from confetti to cold sparks, timed to the right track." },
-    ],
-    idealFor: "After-parties, music parties, sangeet nights and private celebrations.",
-    group: "entertainment",
-    layout: "editorial",
-    cover: m.djBooth,
-    gallery: [m.djLights, m.djStage],
-  },
-  {
-    slug: "corporate-events",
-    title: "Corporate Events",
-    tagline: "Your brand, in its best light.",
-    description:
-      "Conferences, dealer meets, award evenings and annual celebrations delivered with the polish your brand deserves. We pair production discipline with genuine hospitality, so every guest leaves with the right impression.",
-    highlights: ["Conferences, summits and dealer meets", "Award nights and gala dinners", "Staging, sound and light production", "Delegate hospitality and run-of-show"],
-    moments: [
-      { title: "The stage", text: "Sets, screens and lighting designed around your brand and the message of the day." },
-      { title: "The programme", text: "A tightly produced run-of-show, rehearsed so speakers and awards land on cue." },
-      { title: "The evening", text: "Gala dinners and celebrations that thank teams and partners with real generosity." },
-    ],
-    idealFor: "Companies hosting clients, teams and partners.",
-    group: "corporate",
-    layout: "editorial",
-    cover: m.corporateBallroom,
-    gallery: [m.corporateDinner, m.corporateAuditorium],
-  },
-  {
-    slug: "product-launches",
-    title: "Product Launches & Unveilings",
-    tagline: "Moments made to be shared.",
-    description:
-      "A launch has one chance to land. We choreograph reveals, from brand unveilings and car reveals to luxury handovers, with staging, timing and atmosphere designed to be felt in the room and seen far beyond it.",
-    highlights: ["Product and car reveal choreography", "Brand activations and experiential sets", "Media and content moments", "Special effects coordination"],
-    moments: [
-      { title: "The anticipation", text: "Arrival, music and light that build quietly toward a single moment." },
-      { title: "The reveal", text: "One gesture, rehearsed until it feels effortless: a drape, a beam of light, a curtain of smoke." },
-      { title: "The frame", text: "Positions, backdrops and timing planned for the photographs and films that travel afterwards." },
-    ],
-    idealFor: "Brands, showrooms and founders with news to share.",
-    group: "corporate",
-    // Illustrative only: Grandlia's own unveiling photographs belong to the About page alone.
-    layout: "arch",
-    cover: m.launchHaze,
-    gallery: [m.launchSpotlight, m.specialFountains],
-  },
-  {
-    slug: "birthday-celebrations",
-    title: "Birthday Celebrations",
-    tagline: "Milestones worth remembering.",
-    description:
-      "From a first birthday to a landmark fiftieth, we design birthdays with imagination and polish: immersive worlds, characters and entertainment for the young, and refined evenings for the young at heart.",
-    highlights: ["Themed concepts and immersive décor", "Characters, entertainment and activities", "Cake, dessert and table styling", "A guest experience for every age"],
-    moments: [
-      { title: "The world", text: "A complete theme that carries from the entrance to the cake table, imagined in palette, texture and story." },
-      { title: "The wonder", text: "Characters, surprises and activities that keep young guests delighted and parents relaxed." },
-      { title: "The keepsake", text: "Photo moments and details designed to become the images a family treasures for decades." },
-    ],
-    idealFor: "First birthdays, milestone birthdays and surprises.",
-    group: "celebrations",
-    layout: "split",
-    cover: m.birthdayCake,
-    gallery: [m.birthdayGold, m.menuFeature, m.birthdayBalloons],
-  },
-  {
-    slug: "private-celebrations",
-    title: "Private Celebrations",
-    tagline: "Intimate by design.",
-    description:
-      "Anniversaries, private parties, homecomings, reunions and private dinners: gatherings where the guest list is short and the expectations are high. We create rooms that feel personal, with service that is discreet, warm and precise.",
-    highlights: ["Private dining and soirées", "Anniversaries and family milestones", "Home and estate celebrations", "Discreet, confidential planning"],
-    moments: [
-      { title: "The table", text: "Linen, candlelight, flowers and place settings composed as carefully as a room in a fine hotel." },
-      { title: "The service", text: "Hospitality that is present when needed and invisible when not." },
-      { title: "The privacy", text: "Confidential planning, careful guest management and suppliers chosen for their discretion." },
-    ],
-    idealFor: "Hosts who value privacy as much as beauty.",
-    group: "celebrations",
-    layout: "arch",
-    // A candlelit dinner reads as a private celebration; the 1024px frame suits the arch layout (shown at or below native size).
-    cover: m.privateCandles,
-    gallery: [m.privateCandelabra, m.privateCandlelight],
-  },
-  {
-    slug: "special-experiences",
-    title: "Special Experiences",
-    tagline: "For everything never done before.",
-    description:
-      "Some ideas do not fit a category: a surprise proposal, a milestone handover, a bespoke reveal for someone who has everything. Bring us the idea and we will find the way to make it real.",
-    highlights: ["Surprise proposals and reveals", "Milestone and achievement celebrations", "Bespoke concepts and installations", "Décor and pieces from Grandlia Rentals"],
-    moments: [
-      { title: "The idea", text: "We start with what would make the moment unforgettable for one particular person." },
-      { title: "The secret", text: "Surprises planned with discretion, so the only person who does not know is the one who should not." },
-      { title: "The spectacle", text: "Light tunnels, lanterns, sparklers and fireworks, used with restraint and timed to perfection." },
-    ],
-    idealFor: "Ideas that deserve a team equal to them.",
-    group: "celebrations",
-    layout: "cinematic",
-    cover: m.specialFireworks,
-    gallery: [m.specialLightTunnel, m.specialFountains],
-  },
 ];
 
 /** Previous Events (portfolio) filter: each category is a set of services, so an event's category follows its service. */
 export const portfolioCategories: { id: string; label: string; services: string[] }[] = [
-  { id: "weddings", label: "Weddings", services: ["luxury-weddings", "engagement-celebrations", "haldi-celebrations", "pre-wedding-events"] },
-  { id: "destination", label: "Destination Weddings", services: ["destination-weddings"] },
   { id: "corporate", label: "Corporate Events", services: ["corporate-events"] },
   { id: "launches", label: "Product Launches", services: ["product-launches"] },
-  { id: "private", label: "Private Celebrations", services: ["birthday-celebrations", "private-celebrations"] },
   { id: "entertainment", label: "Entertainment & Special Events", services: ["entertainment-events", "dj-nights", "special-experiences"] },
+  { id: "private", label: "Private Celebrations", services: ["birthday-celebrations", "private-celebrations"] },
+  { id: "weddings", label: "Weddings", services: ["luxury-weddings", "engagement-celebrations", "haldi-celebrations", "pre-wedding-events"] },
+  { id: "destination", label: "Destination Weddings", services: ["destination-weddings"] },
 ];
 
 /**
- * Service families in display order (proposed grouping, for Grandlia's approval).
+ * Service families in display order (proposed grouping, for Grandlia's approval): corporate and brand, live, then personal
+ * celebrations, with weddings last (Grandlia Weddings, /weddings, is their dedicated home).
  * label: short form for menus and eyebrows; title and intro: family headings on the services page.
  */
 export const eventGroups: { id: EventGroup; label: string; title: string; intro: string }[] = [
-  { id: "weddings", label: "Weddings", title: "Wedding Experiences", intro: "Luxury and destination weddings, engagements, haldi and the celebrations before the vows." },
+  { id: "corporate", label: "Corporate & Brand", title: "Corporate & Brand Experiences", intro: "Conferences, award nights, product launches, car reveals and brand activations, delivered with polish." },
   {
     id: "entertainment",
     label: "Entertainment & Live",
     title: "Entertainment & Live Experiences",
     intro: "DJ nights, music parties, concerts, Malayalam music shows and artist performances, produced for energy and managed for safety.",
   },
-  { id: "corporate", label: "Corporate & Brand", title: "Corporate & Brand Experiences", intro: "Conferences, award nights, product launches, car reveals and brand activations, delivered with polish." },
   // Short label "Celebrations": "Private Celebrations" is also the name of a service in this family.
   { id: "celebrations", label: "Celebrations", title: "Private & Personal Celebrations", intro: "Birthdays, anniversaries, private parties and the surprises that fit no category." },
+  { id: "weddings", label: "Weddings", title: "Wedding Experiences", intro: "Luxury and destination weddings, engagements, haldi and the celebrations before the vows." },
 ];

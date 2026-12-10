@@ -8,7 +8,7 @@ export const site = {
   shortName: "Grandlia",
   positioning: "Luxury Event Management · India & Worldwide",
   description:
-    "Grandlia Events designs and produces luxury weddings, live entertainment, brand experiences and private celebrations across India and worldwide.",
+    "Grandlia Events designs and produces corporate events, brand experiences, live entertainment, private celebrations and luxury weddings across India and worldwide.",
   /** From the official Instagram bio. */
   promise: "We are here to make your celebrations as beautiful as your dream.",
   phones: [
@@ -31,7 +31,7 @@ export const site = {
   map: { lat: 10.99897, lng: 75.99176, placeId: "ChIJQxKea6a0pzsReRJL-jFHrVc", query: "Kottakkal, Malappuram, Kerala, India" },
   serviceArea: "India & Worldwide",
   /**
-   * Grandlia Rentals: a separate customer journey, opened in a new tab from the navigation.
+   * Grandlia Rentals: a division with its own page, header theme and request form, opened in the same tab.
    * Change `url` here (e.g. to an official rentals domain, once supplied) and every link follows.
    * TODO(client): confirm the registered business name before any legal wording is published.
    */
@@ -39,15 +39,38 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 };
 
-/** One list for the desktop bar, the mobile menu and the footer. `newTab` items open in a new tab (Grandlia Rentals). */
-export const nav: { href: string; label: string; newTab?: boolean }[] = [
+/*
+ * The three Grandlia divisions. Events is the parent brand (the home page); Weddings and Rentals are specialist divisions.
+ * TODO(client): confirm "Grandlia Weddings" as the division's name and supply its official logo (until then the genuine
+ * Grandlia wordmark carries a typographic "Weddings" label; the logo is never redrawn).
+ */
+export type Division = "events" | "weddings" | "rentals";
+
+export const divisions: Record<Division, { name: string; label: string; href: string; line: string }> = {
+  events: { name: "Grandlia Events", label: "Events", href: "/", line: "Corporate events, brand experiences, live entertainment and private celebrations." },
+  weddings: { name: "Grandlia Weddings", label: "Weddings", href: "/weddings", line: "Luxury and destination weddings, engagements and the celebrations before the vows." },
+  rentals: { name: site.rentals.name, label: "Rentals", href: site.rentals.url, line: "Stages, furniture, décor and lighting for your own celebration." },
+};
+
+export const divisionOrder: Division[] = ["events", "weddings", "rentals"];
+
+/** The division a path belongs to: its own section of the site, or Grandlia Events for everything else. */
+export function divisionOf(path: string): Division {
+  const under = (base: string) => path === base || path.startsWith(`${base}/`);
+  return under("/weddings") ? "weddings" : under(site.rentals.url) ? "rentals" : "events";
+}
+
+/** Opening line of WhatsApp messages started from the Weddings pages. */
+export const weddingsHello = "Hello Grandlia, I would like to talk about a wedding.";
+
+/** Grandlia Events pages, for the desktop bar, the mobile menu and the footer. */
+export const nav: { href: string; label: string }[] = [
   { href: "/about", label: "About" },
-   { href: "/portfolio", label: "Portfolio" },
+  { href: "/portfolio", label: "Portfolio" },
   { href: "/services", label: "Services" },
   { href: "/testimonials", label: "Testimonials" },
   { href: "/journal", label: "Journal" },
   { href: "/contact", label: "Contact" },
-  { href: site.rentals.url, label: site.rentals.name, newTab: true },
 ];
 
 /** Contact is the single destination for customer messages. A service preselects the occasion and lands on the form. */

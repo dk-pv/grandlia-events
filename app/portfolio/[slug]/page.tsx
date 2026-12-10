@@ -11,6 +11,13 @@ import { portfolioCategories } from "@/content/services";
 import { getEvent, getEvents, getServices } from "@/lib/cms";
 import { cn, formatDuration, isLandscape, isLowRes, pageMeta } from "@/lib/utils";
 
+/*
+ * Every entry is prerendered (generateStaticParams) and the whole page belongs to its slug, so a navigation here waits
+ * for the ready page rather than painting a shared shell first. Declaring that clears the dev-only "URL data outside
+ * of Suspense" check, and keeps the portfolio card-to-hero morph, which needs the page in the same commit.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getEvents()).map((e) => ({ slug: e.slug }));
 }
@@ -67,7 +74,7 @@ export default async function EventPage({ params }: PageProps<"/portfolio/[slug]
   return (
     <>
       {framed ? (
-        <section className="relative isolate overflow-hidden bg-ink pt-36 pb-16 md:pt-44 md:pb-20">
+        <section data-hero className="relative isolate overflow-hidden bg-ink pt-36 pb-16 md:pt-44 md:pb-20">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_80%_20%,rgb(198_166_107/0.14),transparent_70%)]" />
           <div className="container-luxe grid items-end gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -98,7 +105,7 @@ export default async function EventPage({ params }: PageProps<"/portfolio/[slug]
           <div className="mt-16">{details}</div>
         </section>
       ) : (
-        <section className="relative isolate overflow-hidden bg-ink">
+        <section data-hero className="relative isolate overflow-hidden bg-ink">
           <div className="relative flex min-h-[82svh] items-end">
             <ViewTransition name={`event-${event.slug}`} share="morph" default="none">
               <div className="absolute inset-0 -z-10">
@@ -131,7 +138,7 @@ export default async function EventPage({ params }: PageProps<"/portfolio/[slug]
               <span className="block text-[0.625rem] font-medium tracking-[0.24em] text-stone uppercase">Related service</span>
               <span className="mt-2 flex items-center justify-between gap-4 font-serif text-2xl transition-colors group-hover:text-bronze">
                 {labels[event.service]}
-                <ArrowUpRight className="size-5 shrink-0 text-bronze transition-transform duration-500 group-hover:rotate-45" />
+                <ArrowUpRight className="size-5 shrink-0 text-bronze transition-transform duration-700 ease-luxe group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </Link>
           </div>

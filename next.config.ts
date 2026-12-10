@@ -30,9 +30,9 @@ const nextConfig: NextConfig = {
     // 60 for full-bleed photographs under heavy dark overlays (no visible difference, roughly a third fewer bytes);
     // 75 for other stock imagery; 90 only for Grandlia's small 480×640 originals.
     qualities: [60, 75, 90],
-    // Sources top out at 2048px, so 3840 only duplicated 2048; 1200 serves 3× phones (390px × 3),
-    // 1440 the most common laptop width. Fewer widths also means shorter srcset markup and fewer encodes.
-    deviceSizes: [640, 828, 1080, 1200, 1440, 1920, 2048],
+    // Sources top out at 2560px (the December 2026 landscapes; older stock is 2048), so 3840 would only duplicate 2560;
+    // 1200 serves 3× phones (390px × 3), 1440 the most common laptop width. Fewer widths: shorter srcsets, fewer encodes.
+    deviceSizes: [640, 828, 1080, 1200, 1440, 1920, 2048, 2560],
   },
   turbopack: {
     rules: {

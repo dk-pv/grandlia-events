@@ -139,7 +139,7 @@ export default async function AboutPage() {
               text: "To design and deliver events of exceptional beauty and precision, through one dedicated team that carries every celebration from first conversation to final farewell.",
             },
           ].map((item, i) => (
-            <div key={item.label} data-reveal className={i === 1 ? "md:border-l md:border-gold/20 md:pl-16" : "md:pr-16"}>
+            <div key={item.label} data-reveal suppressHydrationWarning className={i === 1 ? "md:border-l md:border-gold/20 md:pl-16" : "md:pr-16"}>
               <p className="eyebrow">{item.label}</p>
               <p className="display mt-8 text-title-md leading-tight">{item.text}</p>
             </div>
@@ -153,7 +153,7 @@ export default async function AboutPage() {
           <SectionIntro tone="light" align="center" eyebrow="Our Philosophy" title="Three convictions behind every event." />
           <ul className="mt-20 grid gap-14 md:grid-cols-3 md:gap-10">
             {principles.map((p) => (
-              <li key={p.title} data-reveal className="text-center">
+              <li key={p.title} data-reveal suppressHydrationWarning className="text-center">
                 <Rosette className="mx-auto size-10 text-bronze" />
                 <h3 className="display mt-8 text-3xl md:text-4xl">{p.title}</h3>
                 <p className="mx-auto mt-5 max-w-xs leading-relaxed text-stone">{p.text}</p>
@@ -206,7 +206,7 @@ export default async function AboutPage() {
       <section className="section relative isolate overflow-hidden bg-ink">
         <Rosette className="absolute top-1/2 -left-40 -z-10 size-[34rem] -translate-y-1/2 text-gold/10" />
         <div className="container-luxe grid gap-16 lg:grid-cols-12">
-          <figure data-unveil className="relative aspect-[4/5] overflow-hidden lg:col-span-4 lg:row-span-2">
+          <figure data-unveil suppressHydrationWarning className="relative aspect-[4/5] overflow-hidden lg:col-span-4 lg:row-span-2">
             <Photo media={media.venuePalaceHall} fill sizes="(min-width: 1024px) 30vw, 100vw" className="object-cover" />
             <IllustrativeTag media={media.venuePalaceHall} />
           </figure>
@@ -219,7 +219,7 @@ export default async function AboutPage() {
           </div>
           <ul className="self-end border-t border-ivory/10 lg:col-span-7 lg:col-start-6">
             {capabilities.map((c) => (
-              <li key={c} data-reveal className="flex items-center justify-between border-b border-ivory/10 py-6">
+              <li key={c} data-reveal suppressHydrationWarning className="flex items-center justify-between border-b border-ivory/10 py-6">
                 <span className="font-serif text-2xl md:text-3xl">{c}</span>
                 <Rosette className="size-5 shrink-0 text-gold" />
               </li>

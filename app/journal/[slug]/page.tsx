@@ -7,6 +7,13 @@ import { site } from "@/content/site";
 import { getArticle, getArticles } from "@/lib/cms";
 import { cn, formatDate, isLandscape, isLowRes, jsonLd, pageMeta, readingMinutes } from "@/lib/utils";
 
+/*
+ * Every entry is prerendered (generateStaticParams) and the whole page belongs to its slug, so a navigation here waits
+ * for the ready page rather than painting a shared shell first. Declaring that clears the dev-only "URL data outside
+ * of Suspense" check, and keeps the portfolio card-to-hero morph, which needs the page in the same commit.
+ */
+export const instant = false;
+
 export async function generateStaticParams() {
   return (await getArticles()).map((a) => ({ slug: a.slug }));
 }
@@ -51,7 +58,7 @@ export default async function ArticlePage({ params }: PageProps<"/journal/[slug]
 
       <article>
         <div aria-hidden className="read-progress" />
-        <header className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pt-44">
+        <header data-hero className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pt-44">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(198_166_107/0.14),transparent_70%)]" />
           <div className="container-luxe text-center">
             <Breadcrumbs

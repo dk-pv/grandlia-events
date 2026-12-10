@@ -6,6 +6,7 @@ import { RentalEnquiryForm } from "@/components/rental-enquiry-form";
 import { rentalsHello } from "@/components/rentals";
 import { RentalsCatalogue } from "@/components/rentals-catalogue";
 import { IllustrativeTag, Photo, Rosette } from "@/components/ui";
+import { cn } from "@/lib/utils";
 import { media } from "@/content/media";
 import { site, whatsappHref } from "@/content/site";
 import { getRentalCategories, getRentalItems } from "@/lib/cms";
@@ -38,6 +39,9 @@ const offers = [
   "Other event rental products",
 ];
 
+/** The hero's still life: objects rather than rooms, so the opening reads as a collection. Illustrative stock. */
+const stillLife = [media.brassCandelabra, media.tableOrchids, media.goldCandleholders];
+
 const why = [
   { title: "Considered styling", text: "Pieces chosen for how they look together in a setting, not one at a time." },
   { title: "Curated collections", text: "Stages, furniture, décor and light, grouped into collections you can plan as one." },
@@ -54,40 +58,45 @@ const next = [
 
 export default async function RentalsPage() {
   const [categories, items] = await Promise.all([getRentalCategories(), getRentalItems()]);
-  const hero = media.corporateBallroom;
 
   return (
     <>
-      {/* 1 · Hero: at least one screen tall, growing when the copy needs more (short phones). */}
-      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
-        <div className="absolute inset-0 -z-10">
-          <Photo media={hero} fill preload sizes="100vw" className="animate-settle object-cover" />
-          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/50 to-ink/65" />
-          <div className="absolute inset-0 bg-[radial-gradient(110%_80%_at_20%_100%,rgb(8_8_8/0.8),transparent_65%)]" />
-        </div>
-        <IllustrativeTag media={hero} className="top-28 right-5 bottom-auto left-auto md:top-32" />
-
-        <div className="container-luxe flex flex-1 flex-col justify-end pt-36 pb-20 md:pb-24">
-          <p className="eyebrow animate-rise">{site.rentals.venture}</p>
-          <h1 className="display mt-6 max-w-5xl text-display-1 leading-[0.92]">
-            <span className="block animate-rise [animation-delay:120ms]">Every Detail.</span>
-            <span className="gold-sheen block animate-rise pb-[0.08em] italic [animation-delay:240ms]">Beautifully Arranged.</span>
-          </h1>
-          <p className="lead mt-8 max-w-xl animate-rise text-ivory/80 [animation-delay:360ms]">
-            Discover considered event rentals, elegant settings and distinctive details for celebrations that deserve something exceptional.
-          </p>
-          <div className="mt-10 flex animate-rise flex-wrap gap-4 [animation-delay:480ms]">
-            <a href="#categories" className="btn btn-gold">
-              Explore Rentals <ArrowRight className="size-4" />
-            </a>
-            <a href="#rental-request" className="btn btn-sweep">
-              Request Rentals
-            </a>
+      {/*
+        1 · Hero, on a bright paper ground (Grandlia Rentals is the light, product-led division): the promise and both
+        actions beside a still life of décor pieces. The frames are illustrative stock, never confirmed inventory.
+      */}
+      <section data-hero className="relative isolate overflow-hidden bg-paper text-ink">
+        <div className="container-luxe grid items-center gap-12 pt-32 pb-16 md:pt-36 lg:min-h-svh lg:grid-cols-12 lg:gap-10 lg:pt-28 lg:pb-14">
+          <div className="lg:col-span-6">
+            <p className="eyebrow animate-rise text-bronze">{site.rentals.venture}</p>
+            <h1 className="display mt-6 max-w-3xl text-display-1 leading-[0.92]">
+              <span className="block animate-rise [animation-delay:120ms]">Every Detail.</span>
+              <span className="block animate-rise pb-[0.08em] text-bronze italic [animation-delay:240ms]">Beautifully Arranged.</span>
+            </h1>
+            <p className="lead mt-8 max-w-xl animate-rise text-stone [animation-delay:360ms]">
+              Discover considered event rentals, elegant settings and distinctive details for celebrations that deserve something exceptional.
+            </p>
+            <div className="mt-10 flex animate-rise flex-wrap gap-4 [animation-delay:480ms]">
+              <a href="#categories" className="btn btn-ink">
+                Explore Rentals <ArrowRight className="size-4" />
+              </a>
+              <a href="#rental-request" className="btn btn-line-ink">
+                Request Rentals
+              </a>
+            </div>
+            <p className="mt-12 flex animate-fade items-center gap-4 text-[0.625rem] tracking-[0.24em] text-stone uppercase [animation-delay:700ms]">
+              <span aria-hidden className="h-px w-10 bg-bronze/60" />
+              {site.rentals.line}
+            </p>
           </div>
-          <p className="mt-14 flex animate-fade items-center gap-4 text-[0.625rem] tracking-[0.24em] text-ivory/65 uppercase [animation-delay:700ms]">
-            <span aria-hidden className="h-px w-10 bg-gold/60" />
-            {site.rentals.line}
-          </p>
+          <ul aria-label="Décor details (illustrative)" className="grid h-[clamp(18rem,60vw,24rem)] animate-fade grid-cols-2 grid-rows-2 gap-3 sm:gap-4 lg:col-span-6 lg:h-[min(40rem,72svh)] [animation-delay:200ms]">
+            {stillLife.map((m, i) => (
+              <li key={m.file} className={cn("relative overflow-hidden bg-sand", i === 0 && "row-span-2")}>
+                <Photo media={m} fill preload={i === 0} sizes={i === 0 ? "(min-width: 1024px) 24vw, 50vw" : "(min-width: 1024px) 20vw, 50vw"} className="object-cover" />
+                <IllustrativeTag media={m} className="top-3 bottom-auto left-3" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -134,7 +143,7 @@ export default async function RentalsPage() {
           </div>
           <ol className="lg:col-span-6 lg:col-start-7">
             {why.map((w, i) => (
-              <li key={w.title} data-reveal className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ivory/10 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4rem_1fr]">
+              <li key={w.title} data-reveal suppressHydrationWarning className="grid grid-cols-[3rem_1fr] gap-4 border-t border-ivory/10 py-7 first:border-t-0 first:pt-0 sm:grid-cols-[4rem_1fr]">
                 <span className="font-serif text-2xl text-gold italic">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className="display text-title-xs">{w.title}</h3>
@@ -149,7 +158,7 @@ export default async function RentalsPage() {
       {/* 5 · Rental request */}
       <section id="rental-request" data-contact-zone aria-labelledby="rental-request-title" className="section scroll-mt-16 bg-ivory text-ink">
         <div className="container-luxe grid gap-16 lg:grid-cols-12 lg:gap-20">
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <p className="eyebrow text-bronze">Your rental request</p>
             <h2 id="rental-request-title" className="display mt-6 text-title-lg">
               Tell us what <em className="text-bronze">you need.</em>
