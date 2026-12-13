@@ -41,8 +41,8 @@ export const site = {
 
 /*
  * The three Grandlia divisions. Events is the parent brand (the home page); Weddings and Rentals are specialist divisions.
- * TODO(client): confirm "Grandlia Weddings" as the division's name and supply its official logo (until then the genuine
- * Grandlia wordmark carries a typographic "Weddings" label; the logo is never redrawn).
+ * TODO(client): confirm "Grandlia Weddings" as the division's name and supply its official logo (until then every division
+ * shows the master Grandlia wordmark with its name set beside it; the logo is never redrawn).
  */
 export type Division = "events" | "weddings" | "rentals";
 

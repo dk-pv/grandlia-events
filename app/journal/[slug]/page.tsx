@@ -58,7 +58,7 @@ export default async function ArticlePage({ params }: PageProps<"/journal/[slug]
 
       <article>
         <div aria-hidden className="read-progress" />
-        <header data-hero className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pt-44">
+        <header className="relative isolate overflow-hidden bg-ink pt-36 pb-20 md:pt-44">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_50%_0%,rgb(198_166_107/0.14),transparent_70%)]" />
           <div className="container-luxe text-center">
             <Breadcrumbs

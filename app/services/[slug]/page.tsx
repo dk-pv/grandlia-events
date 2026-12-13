@@ -49,7 +49,7 @@ function DiscussButton({ s, className }: { s: Service; className?: string }) {
 /** Full-bleed photograph, title anchored bottom-left. Needs a wide, high-resolution cover. */
 function CinematicHero({ s, count }: Props) {
   return (
-    <section data-hero className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink">
+    <section className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-ink">
       <div className="absolute inset-0 -z-10">
         <Photo media={s.cover} fill preload sizes="100vw" className="animate-settle object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/45 to-ink/30" />
@@ -71,7 +71,7 @@ function CinematicHero({ s, count }: Props) {
 /** Text on the left, a full-height photograph bleeding off the right edge. Suits portrait covers. */
 function SplitHero({ s, count }: Props) {
   return (
-    <section data-hero className="relative isolate overflow-hidden bg-ink lg:min-h-svh">
+    <section className="relative isolate overflow-hidden bg-ink lg:min-h-svh">
       <div className="relative aspect-[4/3] sm:aspect-[16/10] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-1/2">
         <Photo media={s.cover} fill preload sizes="(min-width: 1024px) 50vw, 100vw" className="animate-settle object-cover" />
         <div aria-hidden className="absolute inset-0 bg-linear-to-t from-ink/60 to-transparent lg:bg-linear-to-r lg:from-ink/50 lg:via-transparent" />
@@ -95,7 +95,7 @@ function SplitHero({ s, count }: Props) {
 /** Centred composition: the photograph in the brand's arch, the title rising over its base. */
 function ArchHero({ s, count }: Props) {
   return (
-    <section data-hero className="relative isolate overflow-hidden bg-ink pt-32 pb-20 text-center md:pt-40 md:pb-28">
+    <section className="relative isolate overflow-hidden bg-ink pt-32 pb-20 text-center md:pt-40 md:pb-28">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_55%_at_50%_38%,rgb(198_166_107/0.16),transparent_70%)]" />
       <div className="container-luxe">
         <Breadcrumbs items={crumbs(s)} className="animate-fade [&_ol]:justify-center" />
@@ -124,7 +124,7 @@ function ArchHero({ s, count }: Props) {
 /** Type-led: an oversized title, then a full-width panoramic band. Needs a wide cover. */
 function EditorialHero({ s, count }: Props) {
   return (
-    <section data-hero className="bg-ink pt-36 md:pt-44">
+    <section className="bg-ink pt-36 md:pt-44">
       <div className="container-luxe">
         <Breadcrumbs items={crumbs(s)} className="animate-fade" />
         <div className="mt-10 grid items-end gap-8 lg:grid-cols-12">

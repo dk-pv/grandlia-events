@@ -113,14 +113,14 @@ export default async function HomePage() {
       />
 
       {/* ── Cinematic hero: a warm film over its poster (the poster is the LCP image; the film starts once on screen) ── */}
-      <section data-hero className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
+      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="hero-media absolute inset-0">
             <Photo media={media.heroReelPoster} alt="" fill preload quality={60} sizes="100vw" className="object-cover" />
             <LoopVideo sources={films.heroReel} className="absolute inset-0 size-full object-cover" />
           </div>
-          <div className="absolute inset-0 bg-ink/20" />
-          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/35 via-45% to-ink/55" />
+          <div className="absolute inset-0 bg-ink/15" />
+          <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 via-45% to-ink/40" />
           <div className="absolute inset-0 bg-[radial-gradient(80%_70%_at_12%_88%,rgb(11_10_8/0.75),transparent_70%)]" />
         </div>
 

@@ -1,4 +1,4 @@
-import { Lockup, lockupSrc } from "./ui";
+import { DivisionLockup, lockupSrc } from "./ui";
 
 /**
  * Runs during HTML parsing, before first paint (root layout <head>). Turns on reveal motion unless the visitor prefers
@@ -20,7 +20,7 @@ export function Intro() {
   return (
     <div aria-hidden className="intro">
       <div className="intro-mark">
-        <Lockup alt="" preload className="intro-logo h-14 w-auto sm:h-16 md:h-20" />
+        <DivisionLockup division="events" preload className="intro-logo text-[1.4rem] sm:text-[1.6rem] md:text-[2rem]" />
         <span className="intro-line" />
       </div>
     </div>

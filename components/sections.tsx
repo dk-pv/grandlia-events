@@ -20,7 +20,7 @@ export function ContactCta({
   service?: string;
 }) {
   return (
-    <section data-contact-zone className="relative isolate overflow-hidden bg-ink">
+    <section className="relative isolate overflow-hidden bg-ink">
       <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
         <Photo media={media.chandelierCandles} alt="" fill quality={60} sizes="100vw" data-parallax className="object-cover opacity-40" />
         <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_45%,rgb(11_10_8/0.45),rgb(11_10_8/0.95))]" />

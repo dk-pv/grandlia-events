@@ -24,8 +24,6 @@ type Props = {
   menuFeature: Media;
   /** Image for the desktop services menu. */
   servicesFeature: Media;
-  /** Card images for the Weddings & Rentals menu. */
-  divisionMedia: Record<Specialist, Media>;
 };
 
 /** The specialist divisions' own links: sections of their landing pages (full paths, so they work from any page). */
@@ -52,7 +50,7 @@ const hello: Record<Division, string | undefined> = { events: undefined, wedding
 type MenuControl = { open: boolean; onOpenChange: (open: boolean) => void };
 
 /**
- * Shared dropdown behaviour (Services and Weddings & Rentals). Click, tap, Enter and Space toggle (native button);
+ * Dropdown behaviour for the Services mega menu. Click, tap, Enter and Space toggle (native button);
  * a mouse pointer opens it on hover with a short grace period to reach the panel, and a click then pins it open. Escape
  * closes it and returns focus to the trigger; so do an outside click or tap, focus leaving it, a chosen link, and a new page.
  * `openOnFocus`: the Services link also opens its panel when it receives keyboard focus (its behaviour before this menu).
@@ -131,15 +129,14 @@ function useDropdown<R extends HTMLElement, T extends HTMLElement>({ open, onOpe
 
 /**
  * One header for the three divisions. Logo on the left, then the division's own links (Events: its pages, with the
- * Services mega menu; Weddings and Rentals: the sections of their pages), then the two division controls: Grandlia
- * Events (always /) and Weddings & Rentals (a menu of the two specialist divisions). Below 1280px the links move into
- * the full-screen menu; below 1024px the division controls do too, where the three divisions lead the menu.
+ * Services mega menu; Weddings and Rentals: the sections of their pages), then the three divisions as plain links
+ * (the current one carries the gold rule). Below 1280px the page links move into the full-screen menu; below 1024px the
+ * division links do too, where the three divisions lead the menu.
  * Events keeps the dark bar; Weddings and Rentals use a light one (data-division, app/globals.css).
  */
-export function Header({ nav, services, groups, menuFeature, servicesFeature, divisionMedia }: Props) {
+export function Header({ nav, services, groups, menuFeature, servicesFeature }: Props) {
   const pathname = usePathname();
   const division = divisionOf(pathname);
-  const tone = division === "events" ? "dark" : "light";
   const menu = useRef<HTMLDialogElement>(null);
   const closeSheet = () => menu.current?.close();
   const current = (href: string) =>
@@ -161,7 +158,7 @@ export function Header({ nav, services, groups, menuFeature, servicesFeature, di
         <div className="header-row container-luxe flex items-center gap-6">
           <Link href={divisions[division].href} className="nav-logo block shrink-0" aria-label={`${divisions[division].name}, home`}>
             {/* Above the fold on every page: load eagerly so the brand mark never pops in late. */}
-            <DivisionLockup division={division} tone={tone} eager className="h-9 text-lg min-[22.5rem]:h-10 sm:h-11 sm:text-xl" />
+            <DivisionLockup division={division} className="text-[0.9rem] min-[22.5rem]:text-base sm:text-[1.1rem]" />
           </Link>
 
           <nav aria-label={division === "events" ? "Main" : divisions[division].name} className="ml-[clamp(1.5rem,3vw,3.5rem)] hidden xl:block">
@@ -190,10 +187,16 @@ export function Header({ nav, services, groups, menuFeature, servicesFeature, di
             <nav aria-label="Grandlia divisions" className="hidden lg:block">
               <div className="nav-group flex items-center">
                 <span aria-hidden className="hidden h-5 w-px bg-current opacity-20 xl:block" />
-                <Link href="/" aria-current={division === "events" ? (pathname === "/" ? "page" : "true") : undefined} className="nav-link whitespace-nowrap">
-                  Grandlia Events
-                </Link>
-                <DivisionMenu control={control("divisions")} division={division} tone={tone} media={divisionMedia} />
+                {divisionOrder.map((d) => (
+                  <Link
+                    key={d}
+                    href={divisions[d].href}
+                    aria-current={d === division ? (pathname === divisions[d].href ? "page" : "true") : undefined}
+                    className="nav-link whitespace-nowrap"
+                  >
+                    {d === "events" ? divisions[d].name : divisions[d].label}
+                  </Link>
+                ))}
               </div>
             </nav>
             <button
@@ -204,7 +207,7 @@ export function Header({ nav, services, groups, menuFeature, servicesFeature, di
               className="group -mr-2 flex h-11 items-center gap-3 px-2 xl:hidden"
             >
               {/* "Menu" in the navigation's own type, beside two rules that even out on hover. */}
-              <span aria-hidden className="text-[0.6875rem] font-semibold tracking-[0.14em] uppercase">
+              <span aria-hidden className="hidden text-[0.6875rem] font-semibold tracking-[0.14em] uppercase min-[22.5rem]:inline">
                 Menu
               </span>
               <span aria-hidden className="flex w-6 flex-col gap-1.5">
@@ -220,7 +223,7 @@ export function Header({ nav, services, groups, menuFeature, servicesFeature, di
         <div className="menu-panel grid min-h-full md:grid-cols-[1fr_minmax(0,26rem)]">
           <div className="container-luxe flex min-h-dvh flex-col">
             <div className="flex h-20 shrink-0 items-center justify-between">
-              <DivisionLockup division={division} className="h-10 text-xl sm:h-11" />
+              <DivisionLockup division={division} className="text-base sm:text-[1.1rem]" />
               <button
                 type="button"
                 onClick={closeSheet}
@@ -331,72 +334,6 @@ export function Header({ nav, services, groups, menuFeature, servicesFeature, di
         </div>
       </dialog>
     </HeaderShell>
-  );
-}
-
-/**
- * "Weddings & Rentals": a menu of the two specialist divisions as picture cards (image, name, one line, an explicit
- * action). The trigger is marked current on either division; the card for the page you are on says so.
- */
-function DivisionMenu({ control, division, tone, media }: { control: MenuControl; division: Division; tone: "light" | "dark"; media: Record<Specialist, Media> }) {
-  const id = useId();
-  const { root, trigger, rootProps, toggle, close } = useDropdown<HTMLDivElement, HTMLButtonElement>(control);
-  const light = tone === "light";
-
-  return (
-    <div ref={root} {...rootProps} className="relative">
-      <button
-        ref={trigger}
-        type="button"
-        aria-expanded={control.open}
-        aria-controls={id}
-        aria-current={division !== "events" ? "true" : undefined}
-        onClick={toggle}
-        className="nav-link inline-flex items-center gap-1.5 whitespace-nowrap"
-      >
-        Weddings &amp; Rentals
-        <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-300", control.open && "rotate-180")} />
-      </button>
-
-      <div
-        id={id}
-        inert={!control.open}
-        className={cn(
-          "absolute top-full right-0 w-[min(40rem,calc(100vw-2.5rem))] pt-3 transition-[opacity,translate,visibility] duration-300 ease-luxe",
-          control.open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0",
-        )}
-      >
-        <ul
-          className={cn(
-            "grid grid-cols-2 gap-6 border p-6",
-            light ? "border-ink/10 bg-ivory text-ink shadow-[0_40px_80px_-36px_rgb(11_10_8/0.45)]" : "border-gold/20 bg-ink text-ivory shadow-[0_40px_80px_-30px_rgb(0_0_0/0.85)]",
-          )}
-        >
-          {(["weddings", "rentals"] as const).map((d) => {
-            const here = d === division;
-            return (
-              <li key={d}>
-                <Link href={divisions[d].href} onClick={close} aria-current={here ? "true" : undefined} className="group block">
-                  <span className="relative block aspect-[16/10] overflow-hidden bg-sand">
-                    <Photo media={media[d]} alt="" fill sizes="(min-width: 1920px) 14vw, 19rem" placeholder="empty" className="object-cover transition-transform duration-1400 ease-luxe group-hover:scale-105" />
-                    <IllustrativeTag media={media[d]} className="top-2.5 bottom-auto left-2.5" />
-                  </span>
-                  <span className="mt-5 flex items-baseline justify-between gap-3">
-                    <span className={cn("font-serif text-[1.625rem] leading-tight transition-colors", light ? "group-hover:text-bronze" : "group-hover:text-gold-light")}>{divisions[d].name}</span>
-                    {here && <span className={cn("shrink-0 text-[0.625rem] font-semibold tracking-[0.16em] uppercase", light ? "text-bronze" : "text-gold")}>You are here</span>}
-                  </span>
-                  <span className={cn("mt-2 block text-[0.875rem] leading-relaxed", light ? "text-stone" : "text-mist")}>{divisions[d].line}</span>
-                  <span className={cn("mt-4 inline-flex items-center gap-2 text-[0.6875rem] font-semibold tracking-[0.16em] uppercase", light ? "text-bronze" : "text-gold-light")}>
-                    {here ? `${divisions[d].label} home` : `Visit ${divisions[d].name}`}
-                    <ArrowRight className="size-3.5 transition-transform duration-500 ease-luxe group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </div>
   );
 }
 

@@ -16,7 +16,7 @@ Grandlia is one brand family with three divisions, in one Next.js application:
 | **Grandlia Weddings** | `/weddings` | The specialist wedding division. | Warm ivory, champagne, editorial and romantic. |
 | **Grandlia Rentals** | `/rentals` | The event-rentals division (a Grandlia venture). | Light, clean, product-led. |
 
-One shared header (`components/header.tsx`) serves all three: logo on the left, the division's own links, then two division controls, **Grandlia Events** (always `/`) and **Weddings & Rentals** (a menu of the two specialist divisions). The current division is marked. Every footer carries "The Grandlia family" with all three. `divisionOf(path)` in `content/site.ts` decides the division; `data-division` on the header picks its palette.
+One shared header (`components/header.tsx`) serves all three: logo on the left, the division's own links, then the three divisions as plain text links after a thin divider: **Grandlia Events** (`/`), **Weddings** (`/weddings`) and **Rentals** (`/rentals`). The current one carries the gold underline; no dropdown. Below 1024px they lead the full-screen menu. Every footer carries "The Grandlia family" with all three. `divisionOf(path)` in `content/site.ts` decides the division; `data-division` on the header picks its palette.
 
 ## Users
 

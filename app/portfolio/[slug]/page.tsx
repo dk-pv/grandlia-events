@@ -74,7 +74,7 @@ export default async function EventPage({ params }: PageProps<"/portfolio/[slug]
   return (
     <>
       {framed ? (
-        <section data-hero className="relative isolate overflow-hidden bg-ink pt-36 pb-16 md:pt-44 md:pb-20">
+        <section className="relative isolate overflow-hidden bg-ink pt-36 pb-16 md:pt-44 md:pb-20">
           <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(50%_60%_at_80%_20%,rgb(198_166_107/0.14),transparent_70%)]" />
           <div className="container-luxe grid items-end gap-14 lg:grid-cols-12">
             <div className="lg:col-span-7">
@@ -105,7 +105,7 @@ export default async function EventPage({ params }: PageProps<"/portfolio/[slug]
           <div className="mt-16">{details}</div>
         </section>
       ) : (
-        <section data-hero className="relative isolate overflow-hidden bg-ink">
+        <section className="relative isolate overflow-hidden bg-ink">
           <div className="relative flex min-h-[82svh] items-end">
             <ViewTransition name={`event-${event.slug}`} share="morph" default="none">
               <div className="absolute inset-0 -z-10">

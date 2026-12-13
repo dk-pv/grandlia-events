@@ -618,12 +618,30 @@ dialog.sheet[open] .menu-panel { animation: curtain 0.7s var(--ease-luxe) both; 
 }
 
 /*
+ * ── Grandlia lockup (DivisionLockup): the master wordmark in its own gold with the division's name on its baseline, set
+ * where the master sets "Events" (0.253 of the artwork's height above its foot), in the gold sampled from that "Events".
+ * One look for all three divisions on every ground; sized by font-size (the wordmark is 2.5em tall). ──
+ */
+.brand-lockup { display: inline-flex; align-items: flex-end; line-height: 1; white-space: nowrap; }
+.brand-lockup > img { height: 2.5em; width: auto; }
+.brand-lockup > span {
+  margin: 0 0 0.86em 0.45em;
+  font-family: var(--font-sans);
+  font-size: 0.66em;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c89b64;
+}
+
+/*
  * ── Floating WhatsApp (QuickContact): a dark disc with a champagne ring, clear of safe-area insets. Pointer devices get
- * a "Let's Talk" label that slides out on hover or keyboard focus; touch gets the disc alone. The ring pulses once every
- * few seconds (compositor only) and stops while the button steps aside and under reduced motion.
+ * a "Let's Talk" label that slides out on hover or keyboard focus; touch gets the disc alone. Always on screen, at the
+ * same corner in every division. The ring pulses three times after load (compositor only), never under reduced motion.
  */
 .wa-float { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
-@media (min-width: 48rem) { .wa-float { right: max(1.75rem, env(safe-area-inset-right)); bottom: max(1.75rem, env(safe-area-inset-bottom)); } }
+@media (min-width: 48rem) { .wa-float { right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); } }
+@media (min-width: 80rem) { .wa-float { right: max(1.75rem, env(safe-area-inset-right)); bottom: max(1.75rem, env(safe-area-inset-bottom)); } }
 .wa { display: flex; align-items: center; gap: 0.75rem; }
 .wa:focus-visible { outline: none; }
 .wa-disc {
@@ -648,7 +666,7 @@ dialog.sheet[open] .menu-panel { animation: curtain 0.7s var(--ease-luxe) both; 
   border: 1px solid rgb(198 165 107 / 0.8);
   opacity: 0;
   pointer-events: none;
-  animation: fab-ring 5s ease-out 2s infinite;
+  animation: fab-ring 5s ease-out 2s 3;
 }
 .wa-label {
   padding: 0.5rem 0.875rem;
@@ -673,7 +691,6 @@ dialog.sheet[open] .menu-panel { animation: curtain 0.7s var(--ease-luxe) both; 
 .wa:focus-visible .wa-disc { outline: 2px solid var(--color-gold); outline-offset: 3px; }
 .wa:focus-visible .wa-label { opacity: 1; translate: 0 0; }
 .wa:active .wa-disc { scale: 0.96; }
-.wa-float[inert] .wa-disc::after { animation-play-state: paused; }
 @keyframes fab-ring {
   0% { opacity: 0.9; scale: 1; }
   45%, 100% { opacity: 0; scale: 1.6; }

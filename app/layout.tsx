@@ -62,7 +62,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           groups={eventGroups}
           menuFeature={media.menuFeature}
           servicesFeature={media.venueTransformation}
-          divisionMedia={{ weddings: media.receptionFloralCeiling, rentals: media.privateCandelabra }}
         />
         <main id="main" className="flex-1">
           {/* Route changes cross-fade with a gentle rise (Chromium/Safari; instant elsewhere). */}

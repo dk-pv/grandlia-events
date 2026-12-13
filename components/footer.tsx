@@ -25,13 +25,13 @@ export async function Footer() {
     "flex size-11 items-center justify-center rounded-full border border-ivory/15 text-ivory/75 transition-colors duration-300 hover:border-gold hover:text-gold lg:size-10";
 
   return (
-    <footer data-contact-zone className="relative overflow-hidden bg-ink">
+    <footer className="relative overflow-hidden bg-ink">
       <div aria-hidden data-draw suppressHydrationWarning className="hairline" />
       <div className="container-luxe pt-14 pb-8 lg:pt-16">
         <FamilyNav className="mb-12 lg:mb-14" />
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4 sm:gap-y-12 lg:grid-cols-12 lg:gap-x-10">
           <div className="col-span-2 sm:col-span-4 lg:col-span-4">
-            <FooterMark className="h-11 text-2xl md:h-14 md:text-3xl" />
+            <FooterMark className="text-[1.1rem] md:text-[1.4rem]" />
             <p className="mt-5 max-w-sm font-serif text-[clamp(1.3rem,1.9vw,1.75rem)] leading-snug font-light text-ivory/85 italic">
               Extraordinary Events. <span className="text-gold-light">Exceptional Experiences.</span>
             </p>
@@ -122,7 +122,8 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-4 border-t border-ivory/10 pt-6 text-[0.8125rem] leading-relaxed text-mist lg:mt-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        {/* Right padding: the floating WhatsApp button rests over this corner at the foot of the page. */}
+        <div className="mt-12 grid gap-4 border-t border-ivory/10 pt-6 pr-18 text-[0.8125rem] leading-relaxed text-mist md:pr-24 lg:mt-14 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
             <p>© 2026 Grandlia Events. All rights reserved.</p>
             <Link href="/privacy" className="tap link-line inline-flex min-h-11 items-center hover:text-gold lg:min-h-0">

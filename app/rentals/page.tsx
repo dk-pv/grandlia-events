@@ -1,17 +1,15 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Phone, WhatsApp } from "@/components/icons";
 import { RentalEnquiryForm } from "@/components/rental-enquiry-form";
 import { rentalsHello } from "@/components/rentals";
 import { RentalsCatalogue } from "@/components/rentals-catalogue";
-import { IllustrativeTag, Photo, Rosette } from "@/components/ui";
+import { DivisionLockup, IllustrativeTag, Photo, Rosette } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { media } from "@/content/media";
 import { site, whatsappHref } from "@/content/site";
 import { getRentalCategories, getRentalItems } from "@/lib/cms";
 import { metaDescription } from "@/lib/seo";
-import logo from "@/public/brand/grandlia-logo-rentals.png";
 
 const title = `${site.rentals.name} · Every Detail. Beautifully Arranged.`;
 const description = metaDescription(
@@ -65,7 +63,7 @@ export default async function RentalsPage() {
         1 · Hero, on a bright paper ground (Grandlia Rentals is the light, product-led division): the promise and both
         actions beside a still life of décor pieces. The frames are illustrative stock, never confirmed inventory.
       */}
-      <section data-hero className="relative isolate overflow-hidden bg-paper text-ink">
+      <section className="relative isolate overflow-hidden bg-paper text-ink">
         <div className="container-luxe grid items-center gap-12 pt-32 pb-16 md:pt-36 lg:min-h-svh lg:grid-cols-12 lg:gap-10 lg:pt-28 lg:pb-14">
           <div className="lg:col-span-6">
             <p className="eyebrow animate-rise text-bronze">{site.rentals.venture}</p>
@@ -100,11 +98,11 @@ export default async function RentalsPage() {
         </div>
       </section>
 
-      {/* 2 · Brand introduction: the supplied Rentals logo as drawn (black, on ivory) and what the business rents. */}
+      {/* 2 · Brand introduction: the Grandlia Rentals logo (the master wordmark, as on every division) and what the business rents. */}
       <section aria-labelledby="intro-title" className="section bg-ivory text-ink">
         <div className="container-luxe grid items-center gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Image src={logo} alt={site.rentals.name} sizes="(min-width: 1920px) 30vw, (min-width: 1024px) 36vw, 90vw" className="h-auto w-full max-w-xl" />
+            <DivisionLockup division="rentals" className="text-[clamp(1.375rem,5.5vw,2.75rem)]" />
             <p className="eyebrow mt-10 text-bronze">{site.rentals.venture}</p>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -156,7 +154,7 @@ export default async function RentalsPage() {
       </section>
 
       {/* 5 · Rental request */}
-      <section id="rental-request" data-contact-zone aria-labelledby="rental-request-title" className="section scroll-mt-16 bg-ivory text-ink">
+      <section id="rental-request" aria-labelledby="rental-request-title" className="section scroll-mt-16 bg-ivory text-ink">
         <div className="container-luxe grid gap-16 lg:grid-cols-12 lg:gap-20">
           <div className="min-w-0 lg:col-span-7">
             <p className="eyebrow text-bronze">Your rental request</p>

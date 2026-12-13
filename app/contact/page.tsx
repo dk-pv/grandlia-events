@@ -76,7 +76,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         The enquiry form, reached from every "Plan Your Event" button (/contact#your-event). The anchor is the content, not
         the section, and scroll-margin keeps the heading clear of the fixed navigation; the column rises in as the page opens.
       */}
-      <section data-contact-zone aria-labelledby="your-event-title" className="section bg-ivory text-ink">
+      <section aria-labelledby="your-event-title" className="section bg-ivory text-ink">
         <div id="your-event" className="container-luxe grid scroll-mt-28 gap-20 lg:grid-cols-12 lg:gap-12">
           <div data-enquiry className="min-w-0 animate-rise lg:col-span-7">
             <p className="eyebrow text-bronze">Plan Your Event</p>

@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { site, whatsappHref } from "@/content/site";
-import logo from "@/public/brand/grandlia-logo.png";
 import { FamilyNav } from "./family-nav";
 import { ArrowRight, Instagram } from "./icons";
+import { DivisionLockup } from "./ui";
 
 /** Opening line of WhatsApp messages started from the Rentals pages. */
 export const rentalsHello = "Hello Grandlia, I would like to ask about event rentals.";
@@ -19,13 +18,12 @@ export function RentalsFooter() {
   const heading = "mb-4 text-[0.9375rem] font-medium text-ivory";
   const link = "inline-flex min-h-11 items-center text-[0.9375rem] text-ivory/75 transition-colors hover:text-gold lg:min-h-9";
   return (
-    <footer data-contact-zone className="relative overflow-hidden border-t border-gold/15 bg-ink">
+    <footer className="relative overflow-hidden border-t border-gold/15 bg-ink">
       <div className="container-luxe pt-14 pb-10 lg:pt-16">
         <FamilyNav className="mb-14 lg:mb-20" />
         <div className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            {/* The supplied master logo, which names both businesses. */}
-            <Image src={logo} alt="Grandlia Rentals & Events" sizes="(min-width: 1920px) 12vw, 280px" className="h-12 w-auto md:h-14" />
+            <DivisionLockup division="rentals" className="text-[1.2rem] md:text-[1.4rem]" />
             <p className="display mt-10 text-title-sm">{site.rentals.name}</p>
             <p className="mt-3 max-w-sm font-serif text-xl leading-snug text-ivory/75">{site.rentals.line}</p>
             <a href="#rental-request" className="btn btn-gold mt-10 w-full sm:w-auto">
@@ -89,7 +87,8 @@ export function RentalsFooter() {
           </div>
         </div>
 
-        <div className="mt-20 grid gap-4 border-t border-ivory/10 pt-7 text-[0.8125rem] leading-relaxed text-mist lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+        {/* Right padding: the floating WhatsApp button rests over this corner at the foot of the page. */}
+        <div className="mt-20 grid gap-4 border-t border-ivory/10 pt-7 pr-18 text-[0.8125rem] leading-relaxed text-mist md:pr-24 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <p>© 2026 Grandlia. All rights reserved.</p>
             <Link href="/privacy" className="tap link-line hover:text-gold">

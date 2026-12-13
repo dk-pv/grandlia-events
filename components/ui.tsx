@@ -5,51 +5,28 @@ import type { Media } from "@/content/types";
 import { type Division, divisions, site } from "@/content/site";
 import { cn, jsonLd } from "@/lib/utils";
 /*
- * Web copy of the supplied master (public/brand/grandlia-logo.jpg → grandlia-logo-events.png, cropped, background keyed
- * out), as one 640px WebP (25 KB): sharp up to 320px wide at 2×. Served as-is from its hashed, immutable URL, never
- * through the image optimiser, so the brand intro, header, menu and footer share a single request that is ready on a
- * cold first visit instead of waiting for an on-demand resize.
+ * The official Grandlia wordmark, cut from the supplied master (public/brand/grandlia-logo.jpg → grandlia-logo-events.png
+ * → grandlia-wordmark-master.webp, 669×200, 30 KB): the artwork untouched, only its baked-in "Events" cropped away. Served
+ * as-is from its hashed, immutable URL, never through the image optimiser, so the brand intro, header, menu and footers
+ * share one request that is ready on a cold first visit.
  */
-import lockup from "@/public/brand/grandlia-logo-events-640.webp";
-import rentalsLockup from "@/public/brand/grandlia-logo-rentals.png";
-import rentalsLockupLight from "@/public/brand/grandlia-logo-rentals-light.png";
-import wordmark from "@/public/brand/grandlia-wordmark.png";
+import wordmark from "@/public/brand/grandlia-wordmark-master.webp";
 
-/** URL of the logo file, for the intro's pre-paint script. */
-export const lockupSrc = lockup.src;
-
-/** The official Grandlia Events logo. Size it by height or width and leave the other `auto`, so the ratio is kept. */
-export function Lockup({ alt = "Grandlia Events", ...props }: Omit<ImageProps, "src" | "alt" | "sizes"> & { alt?: string }) {
-  return <Image src={lockup} alt={alt} unoptimized {...props} />;
-}
+/** URL of the wordmark file, for the intro's pre-paint script. */
+export const lockupSrc = wordmark.src;
 
 /**
- * The logo for a division, from genuine assets only. Events: the official Grandlia Events lockup. Rentals: the official
- * Grandlia Rentals lockup (black on light grounds, its light version on dark). Weddings: no official lockup exists yet
- * (TODO(client)), so the genuine Grandlia wordmark carries a typographic "Weddings" label; the logo itself is never redrawn.
- * `className` sets the height (e.g. "h-10"), and for Weddings the label's size with a text size ("h-10 text-xl").
+ * The Grandlia logo for a division: the one master wordmark in its own gold for all three divisions, on every ground,
+ * with the division's name beside it on the wordmark's baseline, where the master sets "Events" (styles: .brand-lockup in
+ * app/globals.css). Size it with a text size: the wordmark is 2.5em tall. TODO(client): official Weddings and Rentals
+ * artwork would replace the typeset names; the logo itself is never redrawn.
  */
-export function DivisionLockup({ division, tone = "dark", className, eager }: { division: Division; tone?: "light" | "dark"; className?: string; eager?: boolean }) {
-  const loading = eager ? "eager" : undefined;
-  if (division === "events") return <Lockup alt={divisions.events.name} loading={loading} className={cn("w-auto", className)} />;
-  if (division === "rentals")
-    return (
-      <Image
-        src={tone === "light" ? rentalsLockup : rentalsLockupLight}
-        alt={divisions.rentals.name}
-        sizes="(min-width: 1920px) 14vw, 280px"
-        loading={loading}
-        className={cn("w-auto", className)}
-      />
-    );
+export function DivisionLockup({ division, className, preload }: { division: Division; className?: string; preload?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-[0.35em]", className)}>
-      <Image src={wordmark} alt="" sizes="(min-width: 1920px) 10vw, 200px" loading={loading} className="h-[82%] w-auto" />
-      <span className="sr-only">{divisions.weddings.name}</span>
-      <span aria-hidden className={cn("h-[60%] w-px", tone === "light" ? "bg-bronze/45" : "bg-gold/45")} />
-      <span aria-hidden className={cn("font-serif text-[1em] leading-none tracking-[0.06em] italic", tone === "light" ? "text-bronze" : "text-gold-light")}>
-        Weddings
-      </span>
+    <span role="img" aria-label={divisions[division].name} className={cn("brand-lockup", className)}>
+      {/* Always eager: the header loads this one file above the fold on every page, so the other copies cost nothing. */}
+      <Image src={wordmark} alt="" unoptimized loading="eager" preload={preload} />
+      <span aria-hidden>{divisions[division].label}</span>
     </span>
   );
 }
@@ -136,7 +113,7 @@ export function SectionIntro({
 /** Dark editorial opening for inner pages. `brand` sets the logo beside the title (below it on narrow screens). */
 export function PageHero({ eyebrow, title, intro, crumbs, brand, children }: { eyebrow: string; title: ReactNode; intro?: ReactNode; crumbs?: Crumb[]; brand?: boolean; children?: ReactNode }) {
   return (
-    <section data-hero className="relative isolate overflow-hidden bg-ink pt-40 pb-20 md:pt-52 md:pb-28">
+    <section className="relative isolate overflow-hidden bg-ink pt-40 pb-20 md:pt-52 md:pb-28">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_85%_0%,rgb(198_166_107/0.15),transparent_70%)]" />
       {!brand && <Rosette className="absolute -right-16 -bottom-24 -z-10 size-[26rem] text-gold/10 md:right-[4vw]" />}
       <div className={cn("container-luxe", brand && "lg:grid lg:grid-cols-12 lg:items-center lg:gap-12")}>
@@ -149,7 +126,7 @@ export function PageHero({ eyebrow, title, intro, crumbs, brand, children }: { e
         </div>
         {brand && (
           <div className="mt-14 animate-fade border-t border-gold/20 pt-10 lg:col-span-4 lg:mt-0 lg:border-0 lg:pt-0">
-            <Lockup loading="eager" className="h-auto w-60 lg:ml-auto lg:w-full lg:max-w-80" />
+            <DivisionLockup division="events" className="text-xl lg:float-right lg:text-[1.625rem]" />
           </div>
         )}
       </div>

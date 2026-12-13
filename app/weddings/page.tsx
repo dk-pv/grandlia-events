@@ -67,7 +67,7 @@ export default async function WeddingsPage() {
   return (
     <>
       {/* ── Hero: the promise on ivory beside an arched frame (no film here: the motion stays soft) ── */}
-      <section data-hero className="relative isolate overflow-hidden bg-ivory text-ink">
+      <section className="relative isolate overflow-hidden bg-ivory text-ink">
         <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_90%_10%,rgb(198_165_107/0.16),transparent_70%)]" />
         <div className="container-luxe grid items-center gap-12 pt-32 pb-16 md:pt-36 lg:min-h-svh lg:grid-cols-12 lg:gap-10 lg:pt-28 lg:pb-14">
           <div className="lg:col-span-6">
@@ -288,7 +288,7 @@ export default async function WeddingsPage() {
       </section>
 
       {/* ── 05 · Wedding enquiry: the closing band (the floating WhatsApp button steps aside here) ── */}
-      <section id="enquire" data-contact-zone className="relative isolate scroll-mt-16 overflow-hidden bg-ink">
+      <section id="enquire" className="relative isolate scroll-mt-16 overflow-hidden bg-ink">
         <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
           <Photo media={media.chandelierCandles} alt="" fill quality={60} sizes="100vw" data-parallax className="object-cover opacity-40" />
           <div className="absolute inset-0 bg-[radial-gradient(70%_80%_at_50%_45%,rgb(11_10_8/0.45),rgb(11_10_8/0.95))]" />
