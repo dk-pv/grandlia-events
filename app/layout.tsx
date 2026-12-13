@@ -70,7 +70,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </ViewTransition>
         </main>
         <Chrome events={<Footer />} rentals={<RentalsFooter />} />
-        {/* Persistent WhatsApp contact (proposal: WhatsApp on every page); the one floating action. Plan Your Event lives in the hero and the closing band. */}
+        {/* Floating actions on every page: Plan Your Event (hidden over the home hero) above the persistent WhatsApp contact. */}
         <Chrome
           events={<QuickContact href={whatsappHref()} />}
           weddings={<QuickContact href={whatsappHref(weddingsHello)} />}

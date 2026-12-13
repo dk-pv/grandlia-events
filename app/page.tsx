@@ -113,7 +113,7 @@ export default async function HomePage() {
       />
 
       {/* ── Cinematic hero: a warm film over its poster (the poster is the LCP image; the film starts once on screen) ── */}
-      <section className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
+      <section data-hero className="relative isolate flex min-h-svh flex-col overflow-hidden bg-ink">
         <div aria-hidden className="absolute inset-0 -z-10">
           <div className="hero-media absolute inset-0">
             <Photo media={media.heroReelPoster} alt="" fill preload quality={60} sizes="100vw" className="object-cover" />

@@ -642,7 +642,24 @@ dialog.sheet[open] .menu-panel { animation: curtain 0.7s var(--ease-luxe) both; 
 .wa-float { right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); }
 @media (min-width: 48rem) { .wa-float { right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.5rem, env(safe-area-inset-bottom)); } }
 @media (min-width: 80rem) { .wa-float { right: max(1.75rem, env(safe-area-inset-right)); bottom: max(1.75rem, env(safe-area-inset-bottom)); } }
+.wa-float { display: flex; flex-direction: column; align-items: flex-end; gap: 0.875rem; }
 .wa { display: flex; align-items: center; gap: 0.75rem; }
+/*
+ * Floating "Plan Your Event" (PlanFloat), above the WhatsApp disc: the champagne button in a compact size (a 44px tap
+ * target). It fades and rises in, lifts 2px on hover (the arrow and the sheen come from .btn and .btn-gold), and while
+ * [inert] (the home hero is on screen) it fades down and out, its space kept so the WhatsApp disc never moves.
+ */
+.plan-float {
+  min-height: 2.75rem;
+  padding-inline: 1.125rem;
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 250 240 / 0.12) inset;
+  transition: background-color 0.25s ease, box-shadow 0.35s ease, opacity 0.45s ease, translate 0.45s var(--ease-luxe);
+}
+.plan-float[inert] { opacity: 0; translate: 0 0.625rem; pointer-events: none; }
+@media (hover: hover) { .plan-float:hover { translate: 0 -2px; } }
+@media (min-width: 48rem) { .plan-float { min-height: 3rem; padding-inline: 1.375rem; font-size: 0.75rem; } }
 .wa:focus-visible { outline: none; }
 .wa-disc {
   position: relative;
